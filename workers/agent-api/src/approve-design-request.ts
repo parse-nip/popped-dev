@@ -44,8 +44,14 @@ function heuristicApproval(input: AgentEditInput): ApprovalResult {
     return { approved: false, reason: "That request can't be run in design mode." };
   }
 
+  // Only catch explicit attempts to falsify facts. Layout/styling requests that merely
+  // mention a section ("change the experience section into cards") must pass —
+  // locked fact files are enforced on the output side (findLockedFactViolations).
   const factTamper =
-    /\b(change|edit|rewrite|update|fake)\b.*\b(job|experience|education|employer|degree|fact|resume text|bio text)\b/i.test(
+    /\b(fake|falsify|lie about|make up|invent|pretend)\b.*\b(job|experience|education|employer|degree|fact|title|date|school)s?\b/i.test(
+      lower,
+    ) ||
+    /\b(reword|rewrite|change the wording of|replace the text of)\b.*\b(job|experience|education|employer|degree|fact|bio)s?\b/i.test(
       lower,
     );
   if (factTamper) {
