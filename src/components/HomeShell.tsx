@@ -19,6 +19,7 @@ import { useDesignWorkspace } from "@/components/design/DesignWorkspaceProvider"
 import { StudioProvider } from "@/components/studio/StudioProvider";
 import { StudioChrome } from "@/components/studio/StudioPanel";
 import { StudioPicker } from "@/components/studio/StudioPicker";
+import { StudioViewBadge } from "@/components/studio/StudioViewBadge";
 
 function HomeContent() {
   const { showLivePreview } = useDesignWorkspace();
@@ -48,6 +49,7 @@ function HomeContent() {
       <ContributionAttributionLayer />
       <StudioPicker />
       <StudioChrome />
+      <StudioViewBadge />
     </>
   );
 }

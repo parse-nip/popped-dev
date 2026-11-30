@@ -196,7 +196,25 @@ export async function streamStudioEdit(
   return result;
 }
 
-export type StudioPublishResult = { commitUrl: string; prUrl?: string; removed?: string[] };
+export type StudioPublishResult = { id: string; commitUrl: string; prUrl?: string; sha?: string; removed?: string[] };
+
+/**
+ * True once the live site's CSS contains this publish's marker (i.e. the deploy finished).
+ * Fetches the current HTML (bypassing caches) and scans its stylesheets.
+ */
+export async function isStudioPublishLive(marker: string): Promise<boolean> {
+  try {
+    const html = await (await fetch(`/?studio-check=${Date.now()}`, { cache: "no-store" })).text();
+    const hrefs = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+    for (const href of hrefs) {
+      const css = await (await fetch(href, { cache: "no-store" })).text();
+      if (css.includes(marker)) return true;
+    }
+  } catch {
+    // offline / transient — try again on the next poll
+  }
+  return false;
+}
 
 export async function publishStudio(input: {
   css: string;

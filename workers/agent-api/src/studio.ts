@@ -272,7 +272,7 @@ export async function handleStudioPublish(c: Ctx): Promise<Response> {
       summary,
     });
     await setMergeCooldown(c.env.SESSIONS, ip, STUDIO_MERGE_COOLDOWN_MS);
-    return c.json({ ok: true, ...result, removed: clean.removed });
+    return c.json({ ok: true, ...result, id, removed: clean.removed });
   } catch (error) {
     return jsonError(error instanceof Error ? error.message : "publish_failed", 502);
   }

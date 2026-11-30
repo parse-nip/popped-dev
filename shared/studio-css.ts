@@ -258,6 +258,11 @@ export function selectorsFromCss(css: string): string[] {
   return out;
 }
 
+/** CSS custom property that marks a published Studio block (used to detect when a deploy is live). */
+export function studioDeployMarker(id: string): string {
+  return `--popped-studio-${id.replace(/[^a-z0-9]/gi, "")}`;
+}
+
 /** Merge a contributor block into the repo's design-overrides.css, hoisting @imports to the top. */
 export function mergeStudioCssIntoOverrides(
   existing: string,
@@ -272,7 +277,9 @@ export function mergeStudioCssIntoOverrides(
 
   const safeName = meta.contributor.replace(/\*\//g, "").slice(0, 80);
   const safeSummary = meta.summary.replace(/\*\//g, "").replace(/\s+/g, " ").slice(0, 160);
-  const block = `/* popped.studio:start id=${meta.id} by=${safeName} — ${safeSummary} */\n${result.css.trim()}\n/* popped.studio:end id=${meta.id} */`;
+  // The custom property survives CSS minification, so clients can detect when this block is live.
+  const marker = `:root {\n  ${studioDeployMarker(meta.id)}: 1;\n}`;
+  const block = `/* popped.studio:start id=${meta.id} by=${safeName} — ${safeSummary} */\n${marker}\n\n${result.css.trim()}\n/* popped.studio:end id=${meta.id} */`;
 
   return `${[imports.join("\n"), rest, block].filter(Boolean).join("\n\n").trim()}\n`;
 }

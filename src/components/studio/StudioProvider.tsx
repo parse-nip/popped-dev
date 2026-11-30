@@ -14,12 +14,14 @@ import {
   sanitizeStudioCss,
   selectorsFromCss,
   splitTopLevelBlocks,
+  studioDeployMarker,
   stripCssComments,
   studioCssToStyleText,
 } from "@shared/studio-css";
 import { parseStudioResponse } from "@shared/studio-prompt";
 import {
   applyStudioStyle,
+  isStudioPublishLive,
   collectBaseCss,
   collectOutline,
   publishStudio,
@@ -85,13 +87,27 @@ type StudioContextValue = {
   publish: (contributorName: string) => Promise<void>;
   publishState: PublishState;
   hasDraft: boolean;
+  /** The current design differs from what this visitor last published. */
+  hasUnpublished: boolean;
+  /** Last publish from this browser (null if none). `live` flips once the deploy is detected. */
+  published: PublishedRecord | null;
+  /** View mode: whether this visitor's own edits are layered on the page. */
+  showEditsInView: boolean;
+  setShowEditsInView: (show: boolean) => void;
 };
+
+export type PublishedRecord = { id: string; css: string; at: number; commitUrl: string; live: boolean };
 
 const StudioContext = createContext<StudioContextValue | null>(null);
 const STORAGE_KEY = "popped.dev:studio:v1";
 const EMPTY: StudioVersion = { css: "", at: 0 };
 
-type Stored = { versions: StudioVersion[]; index: number; messages: StudioMessage[] };
+type Stored = {
+  versions: StudioVersion[];
+  index: number;
+  messages: StudioMessage[];
+  published?: PublishedRecord | null;
+};
 
 function loadStored(): Stored | null {
   try {
@@ -103,6 +119,7 @@ function loadStored(): Stored | null {
       versions: data.versions.slice(-40),
       index: Math.min(Math.max(0, data.index), Math.min(data.versions.length, 40) - 1),
       messages: Array.isArray(data.messages) ? data.messages.slice(-60) : [],
+      published: data.published && typeof data.published.id === "string" ? data.published : null,
     };
   } catch {
     return null;
@@ -216,6 +233,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const [publishState, setPublishState] = useState<PublishState>({ status: "idle" });
   const [tool, setTool] = useState<StudioTool>("select");
   const [focusKey, setFocusKey] = useState(0);
+  const [published, setPublished] = useState<PublishedRecord | null>(initial?.published ?? null);
+  const [showEditsInView, setShowEditsInView] = useState(true);
   const [cursor, setCursor] = useState<AiCursorState>({
     visible: false,
     x: 0,
@@ -240,21 +259,44 @@ export function StudioProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ versions, index, messages }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ versions, index, messages, published }));
     } catch {
       // storage full / disabled — draft just won't persist
     }
-  }, [versions, index, messages]);
+  }, [versions, index, messages, published]);
 
-  // Apply the draft to the real page whenever Studio is open or minimized.
+  const hasDraft = current.css.trim().length > 0;
+  const hasUnpublished = hasDraft && current.css.trim() !== (published?.css.trim() ?? "");
+  // Once a publish is live, the site already contains those styles — no need to layer them locally.
+  const draftIsLive = Boolean(published?.live) && !hasUnpublished;
+
+  // Apply the draft while editing; in View mode keep showing it ("just for you") unless hidden or already live.
   const currentStyle = useMemo(() => styleTextFor(current.css), [current.css]);
   useEffect(() => {
-    if (view === "closed") {
+    if (view === "closed" && (!showEditsInView || draftIsLive)) {
       applyStudioStyle(null);
       return;
     }
     applyStudioStyle(preview ?? (currentStyle || null));
-  }, [view, preview, currentStyle]);
+  }, [view, preview, currentStyle, showEditsInView, draftIsLive]);
+
+  // After publishing, poll the live site until the new CSS shows up.
+  useEffect(() => {
+    if (!published || published.live) return;
+    let cancelled = false;
+    const marker = studioDeployMarker(published.id);
+    const check = async () => {
+      if (await isStudioPublishLive(marker)) {
+        if (!cancelled) setPublished((prev) => (prev && prev.id === published.id ? { ...prev, live: true } : prev));
+      }
+    };
+    void check();
+    const timer = window.setInterval(check, 20_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [published]);
 
   useEffect(() => {
     document.body.classList.toggle("studio-open", view === "open");
@@ -477,6 +519,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       const summary = prompts.length ? prompts.slice(-3).join(" · ").slice(0, 150) : "Studio design";
       try {
         const result = await publishStudio({ css: current.css, contributorName, summary });
+        setPublished({ id: result.id, css: current.css, at: Date.now(), commitUrl: result.prUrl ?? result.commitUrl, live: false });
+        setShowEditsInView(true);
         setPublishState({ status: "done", result });
       } catch (error) {
         setPublishState({
@@ -515,9 +559,13 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       setSelection,
       publish,
       publishState,
-      hasDraft: current.css.trim().length > 0,
+      hasDraft,
+      hasUnpublished,
+      published,
+      showEditsInView,
+      setShowEditsInView,
     }),
-    [view, setView, toggle, versions, index, current, running, undo, redo, reset, messages, plan, send, stop, goTo, tool, focusKey, focusComposer, selection, publish, publishState],
+    [view, setView, toggle, versions, index, current, running, undo, redo, reset, messages, plan, send, stop, goTo, tool, focusKey, focusComposer, selection, publish, publishState, hasDraft, hasUnpublished, published, showEditsInView],
   );
 
   return (

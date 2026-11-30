@@ -199,7 +199,8 @@ export function StudioPanel({ codeOpen, onToggleCode }: { codeOpen: boolean; onT
           <button
             type="button"
             className="fx-btn fx-btn--primary fx-btn--sm"
-            disabled={!studio.hasDraft || running || publishState.status === "publishing"}
+            disabled={!studio.hasUnpublished || running || publishState.status === "publishing"}
+            title={studio.hasUnpublished ? "Publish your changes to popped.dev" : "No unpublished changes"}
             onClick={() => setPublishing((v) => !v)}
           >
             {publishLabel}
@@ -208,7 +209,7 @@ export function StudioPanel({ codeOpen, onToggleCode }: { codeOpen: boolean; onT
             <Glyph d={ICON.close} size={16} />
           </button>
         </div>
-        {publishing ? <PublishPopover onClose={() => setPublishing(false)} /> : null}
+        {publishing && studio.hasUnpublished ? <PublishPopover onClose={() => setPublishing(false)} /> : null}
       </div>
 
       <div className="fx-tabs" role="tablist">
@@ -223,7 +224,7 @@ export function StudioPanel({ codeOpen, onToggleCode }: { codeOpen: boolean; onT
 
       {publishState.status === "done" && publishUrl ? (
         <div className="fx-banner fx-banner--ok">
-          <span>Published — live in a minute or two.</span>
+          <span>{studio.published?.live ? "Published and live." : "Published — deploying, only you see it until then."}</span>
           <a href={publishUrl} target="_blank" rel="noopener noreferrer">
             View commit
           </a>
