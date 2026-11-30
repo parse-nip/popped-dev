@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useStudio } from "@/components/studio/StudioProvider";
 
 /**
@@ -12,10 +12,16 @@ import { useStudio } from "@/components/studio/StudioProvider";
 export function StudioViewBadge() {
   const { view, hasUnpublished, published, showEditsInView, setShowEditsInView, setView } = useStudio();
   const [justLive, setJustLive] = useState(false);
+  // Draft state comes from localStorage; render only after hydration so server and client HTML match.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const wasPending = useRef(Boolean(published && !published.live));
 
   useEffect(() => {
-    const pending = Boolean(published && !published.live);
+    const pending = Boolean(published && !published.live && !published.gaveUp);
     if (wasPending.current && published?.live) {
       setJustLive(true);
       const timer = window.setTimeout(() => setJustLive(false), 6000);
@@ -25,10 +31,11 @@ export function StudioViewBadge() {
     wasPending.current = pending;
   }, [published]);
 
-  if (view !== "closed") return null;
+  if (!mounted || view !== "closed") return null;
 
-  const pending = Boolean(published && !published.live);
-  if (!pending && !hasUnpublished && !justLive) return null;
+  const pending = Boolean(published && !published.live && !published.gaveUp);
+  const stalled = Boolean(published && !published.live && published.gaveUp);
+  if (!pending && !stalled && !hasUnpublished && !justLive) return null;
 
   return (
     <div className="fx-toast" role="status" data-studio-ui data-design-select-ui>
@@ -37,6 +44,18 @@ export function StudioViewBadge() {
           <span className="fx-toast-dot fx-toast-dot--pending" aria-hidden="true" />
           <span>
             <strong>Publishing</strong> — only you can see this until it deploys
+          </span>
+          {published?.commitUrl ? (
+            <a className="fx-toast-btn" href={published.commitUrl} target="_blank" rel="noopener noreferrer">
+              Commit
+            </a>
+          ) : null}
+        </>
+      ) : stalled && !hasUnpublished ? (
+        <>
+          <span className="fx-toast-dot" aria-hidden="true" />
+          <span>
+            <strong>Published, not deployed yet</strong> · still just for you
           </span>
           {published?.commitUrl ? (
             <a className="fx-toast-btn" href={published.commitUrl} target="_blank" rel="noopener noreferrer">

@@ -259,10 +259,12 @@ export async function handleStudioPublish(c: Ctx): Promise<Response> {
     const baseSha = await getMainHeadSha(c.env);
     const existing = await fetchRepoFile(c.env, STUDIO_OVERRIDES_PATH, baseSha);
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const clientId = str(body.clientId, 40).toLowerCase();
     const merged = mergeStudioCssIntoOverrides(existing, clean, {
       id,
       contributor: name.name,
       summary,
+      clientId: /^[a-z0-9]{6,32}$/.test(clientId) ? clientId : undefined,
     });
 
     const result = await publishWorkspaceChanges(c.env, {

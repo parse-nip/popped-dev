@@ -72,7 +72,7 @@ export function StudioToolbar({ codeOpen, onToggleCode }: { codeOpen: boolean; o
       if (key === "v") setTool("select");
       else if (key === "h") setTool("hand");
       else if (key === "escape") studio.setSelection(null);
-      else if (key === "/" || key === "enter") {
+      else if (key === "/") {
         event.preventDefault();
         studio.focusComposer();
       }

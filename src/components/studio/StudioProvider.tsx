@@ -96,7 +96,31 @@ type StudioContextValue = {
   setShowEditsInView: (show: boolean) => void;
 };
 
-export type PublishedRecord = { id: string; css: string; at: number; commitUrl: string; live: boolean };
+export type PublishedRecord = {
+  id: string;
+  css: string;
+  at: number;
+  commitUrl: string;
+  live: boolean;
+  /** Stopped waiting: the deploy didn't show up within DEPLOY_WAIT_MS (no CI on this host, PR mode, …). */
+  gaveUp?: boolean;
+};
+
+const DEPLOY_WAIT_MS = 30 * 60 * 1000;
+const CLIENT_ID_KEY = "popped.dev:studio-client";
+
+/** Stable per-browser id so republishing replaces this browser's previous block. */
+function studioClientId(): string {
+  try {
+    const existing = localStorage.getItem(CLIENT_ID_KEY);
+    if (existing && /^[a-z0-9]{6,32}$/.test(existing)) return existing;
+    const id = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 16);
+    localStorage.setItem(CLIENT_ID_KEY, id);
+    return id;
+  } catch {
+    return "";
+  }
+}
 
 const StudioContext = createContext<StudioContextValue | null>(null);
 const STORAGE_KEY = "popped.dev:studio:v1";
@@ -282,10 +306,14 @@ export function StudioProvider({ children }: { children: ReactNode }) {
 
   // After publishing, poll the live site until the new CSS shows up.
   useEffect(() => {
-    if (!published || published.live) return;
+    if (!published || published.live || published.gaveUp) return;
     let cancelled = false;
     const marker = studioDeployMarker(published.id);
     const check = async () => {
+      if (Date.now() - published.at > DEPLOY_WAIT_MS) {
+        setPublished((prev) => (prev && prev.id === published.id ? { ...prev, gaveUp: true } : prev));
+        return;
+      }
       if (await isStudioPublishLive(marker)) {
         if (!cancelled) setPublished((prev) => (prev && prev.id === published.id ? { ...prev, live: true } : prev));
       }
@@ -518,7 +546,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
         .filter((p): p is string => Boolean(p) && p !== "Reset");
       const summary = prompts.length ? prompts.slice(-3).join(" · ").slice(0, 150) : "Studio design";
       try {
-        const result = await publishStudio({ css: current.css, contributorName, summary });
+        const result = await publishStudio({ css: current.css, contributorName, summary, clientId: studioClientId() });
         setPublished({ id: result.id, css: current.css, at: Date.now(), commitUrl: result.prUrl ?? result.commitUrl, live: false });
         setShowEditsInView(true);
         setPublishState({ status: "done", result });

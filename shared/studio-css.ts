@@ -42,6 +42,7 @@ export function splitTopLevelBlocks(css: string): { blocks: CssBlock[]; statemen
   let depth = 0;
   let start = 0;
   let preludeEnd = -1;
+  let paren = 0;
   let quote: string | null = null;
 
   for (let i = 0; i < css.length; i += 1) {
@@ -53,6 +54,10 @@ export function splitTopLevelBlocks(css: string): { blocks: CssBlock[]; statemen
     }
     if (ch === '"' || ch === "'") {
       quote = ch;
+    } else if (ch === "(") {
+      paren += 1;
+    } else if (ch === ")") {
+      paren = Math.max(0, paren - 1);
     } else if (ch === "{") {
       if (depth === 0) preludeEnd = i;
       depth += 1;
@@ -71,7 +76,7 @@ export function splitTopLevelBlocks(css: string): { blocks: CssBlock[]; statemen
         });
         start = i + 1;
       }
-    } else if (ch === ";" && depth === 0) {
+    } else if (ch === ";" && depth === 0 && paren === 0) {
       const statement = css.slice(start, i + 1).trim();
       if (statement) statements.push(statement);
       start = i + 1;
@@ -82,6 +87,19 @@ export function splitTopLevelBlocks(css: string): { blocks: CssBlock[]; statemen
 }
 
 const DANGEROUS_VALUE = /(expression\s*\(|javascript:|vbscript:|-moz-binding|behavior\s*:|@charset|<\/?\s*style|<\s*script)/i;
+/** Other ways to make real content invisible (shrink, clip, push offscreen, filter away). */
+const HIDE_PATTERNS: RegExp[] = [
+  /^transform\s*:.*\bscale[xy3d]*\(\s*0*(\.0+)?\s*[,)]/i,
+  /^(scale)\s*:\s*0*(\.0+)?\s*(!important)?$/i,
+  /^(clip-path|clip)\s*:/i,
+  /^(max-)?(height|width)\s*:\s*0(px|em|rem|%)?\s*(!important)?$/i,
+  /^filter\s*:.*\bopacity\(\s*0*(\.0+)?%?\s*\)/i,
+  /^font-size\s*:\s*[0-3](\.\d+)?px\s*(!important)?$/i,
+  /^(left|right|top|bottom|text-indent|margin(-\w+)?|inset(-\w+)?|translate)\s*:.*-\d{4,}(\.\d+)?px/i,
+  /^(left|right|top|bottom|text-indent|margin(-\w+)?|inset(-\w+)?|translate)\s*:.*-\d{3,}(\.\d+)?(vw|vh|%)/i,
+  /^transform\s*:.*translate[xy3d]*\([^)]*-\d{4,}(\.\d+)?px/i,
+];
+
 const HIDE_DECLARATION = /^(display\s*:\s*none|visibility\s*:\s*(hidden|collapse)|opacity\s*:\s*0*(\.0+)?\s*(!important)?$|font-size\s*:\s*0(px|em|rem)?\s*(!important)?$)/i;
 
 function splitDeclarations(body: string): string[] {
@@ -151,7 +169,8 @@ function sanitizeDeclarations(body: string, prelude: string, removed: string[], 
       removed.push(`text content in "${prelude}" (facts can't be rewritten with CSS)`);
       continue;
     }
-    if (!inKeyframes && !isPseudoElement && HIDE_DECLARATION.test(`${property}: ${value}`)) {
+    const declText = `${property}: ${value}`;
+    if (!inKeyframes && !isPseudoElement && (HIDE_DECLARATION.test(declText) || HIDE_PATTERNS.some((re) => re.test(declText)))) {
       removed.push(`hiding rule in "${prelude}" (facts must stay visible)`);
       continue;
     }
@@ -267,8 +286,17 @@ export function studioDeployMarker(id: string): string {
 export function mergeStudioCssIntoOverrides(
   existing: string,
   result: Pick<StudioCssResult, "css" | "imports">,
-  meta: { id: string; contributor: string; summary: string },
+  meta: { id: string; contributor: string; summary: string; clientId?: string },
 ): string {
+  const clientId = meta.clientId && /^[a-z0-9]{6,32}$/.test(meta.clientId) ? meta.clientId : null;
+  if (clientId) {
+    // Republishing from the same browser replaces that browser's previous block (its draft already contains it).
+    const previous = new RegExp(
+      `/\\* popped\\.studio:start id=([a-z0-9]+) client=${clientId}\\b[\\s\\S]*?/\\* popped\\.studio:end id=\\1 \\*/\\n?`,
+      "g",
+    );
+    existing = existing.replace(previous, "");
+  }
   const lines = existing.split("\n");
   const existingImports = lines.filter((line) => /^\s*@import\b/i.test(line)).map((l) => l.trim());
   const rest = lines.filter((line) => !/^\s*@import\b/i.test(line)).join("\n").trim();
@@ -279,7 +307,7 @@ export function mergeStudioCssIntoOverrides(
   const safeSummary = meta.summary.replace(/\*\//g, "").replace(/\s+/g, " ").slice(0, 160);
   // The custom property survives CSS minification, so clients can detect when this block is live.
   const marker = `:root {\n  ${studioDeployMarker(meta.id)}: 1;\n}`;
-  const block = `/* popped.studio:start id=${meta.id} by=${safeName} — ${safeSummary} */\n${marker}\n\n${result.css.trim()}\n/* popped.studio:end id=${meta.id} */`;
+  const block = `/* popped.studio:start id=${meta.id}${clientId ? ` client=${clientId}` : ""} by=${safeName} — ${safeSummary} */\n${marker}\n\n${result.css.trim()}\n/* popped.studio:end id=${meta.id} */`;
 
   return `${[imports.join("\n"), rest, block].filter(Boolean).join("\n\n").trim()}\n`;
 }

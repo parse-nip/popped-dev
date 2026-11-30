@@ -220,6 +220,7 @@ export async function publishStudio(input: {
   css: string;
   contributorName: string;
   summary: string;
+  clientId: string;
 }): Promise<StudioPublishResult> {
   const response = await fetch(`${apiBase()}/api/studio/publish`, {
     method: "POST",
