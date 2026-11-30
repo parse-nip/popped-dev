@@ -81,7 +81,10 @@ app.use(
       if (
         origin === "https://popped-dev.pages.dev" ||
         /^https:\/\/[^/]+--popped-dev\.pages\.dev$/.test(origin) ||
-        /^https:\/\/[^/]+\.popped-dev\.pages\.dev$/.test(origin)
+        /^https:\/\/[^/]+\.popped-dev\.pages\.dev$/.test(origin) ||
+        // Site Worker on workers.dev (+ preview URLs)
+        origin === "https://popped-dev.parse-nip.workers.dev" ||
+        /^https:\/\/[a-z0-9-]+-popped-dev\.parse-nip\.workers\.dev$/.test(origin)
       ) {
         return origin;
       }

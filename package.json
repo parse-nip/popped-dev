@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "verify:locked": "node scripts/verify-locked.mjs",
-    "lock:checksum": "node scripts/generate-checksums.mjs"
+    "lock:checksum": "node scripts/generate-checksums.mjs",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -32,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
   }
 }

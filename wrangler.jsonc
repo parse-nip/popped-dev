@@ -1,0 +1,19 @@
+// popped.dev site — Cloudflare Worker serving the Next.js static export (out/).
+// Build: `npm run build`  ·  Deploy: `npm run deploy` (or Workers Builds on push).
+// The agent API is a separate Worker in workers/agent-api (route popped.dev/api/*).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "popped-dev",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // Production cutover: once popped.dev is detached from the Pages project, uncomment.
+  // A zone route (not a custom domain) keeps the more specific popped.dev/api/* route
+  // on the agent-api Worker.
+  // "routes": [{ "pattern": "popped.dev/*", "zone_name": "popped.dev" }]
+}

@@ -43,11 +43,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Worker)
 
-Static export via `output: "export"`. Build command: `npm run build`. Output directory: `out`.
+The site is a Next.js static export (`output: "export"` → `out/`) served by a Worker with
+[static assets](https://developers.cloudflare.com/workers/static-assets/). Config: `wrangler.jsonc`.
+Headers (COOP/COEP) come from `public/_headers`.
 
-Production deploys when you push to `main` via **Cloudflare Pages Git integration** (build `npm run build`, output `out`).
+```bash
+npm run preview   # build + wrangler dev
+npm run deploy    # build + wrangler deploy → https://popped-dev.parse-nip.workers.dev
+```
+
+For deploy-on-push, connect the repo in **Workers & Pages → popped-dev → Settings → Builds**
+(build command `npm run build`, deploy command `npx wrangler deploy`).
+
+To serve `popped.dev` from the Worker, detach the domain from the old Pages project, then uncomment
+the `routes` entry in `wrangler.jsonc`. The agent API keeps `popped.dev/api/*` (more specific route wins).
 
 **Testing the agent flow and resetting:** see [`docs/TESTING-AND-RESET.md`](docs/TESTING-AND-RESET.md).
 

@@ -18,7 +18,10 @@ function isPagesDevHost(hostname: string): boolean {
   return (
     hostname === "popped-dev.pages.dev" ||
     hostname.endsWith("--popped-dev.pages.dev") ||
-    hostname.endsWith(".popped-dev.pages.dev")
+    hostname.endsWith(".popped-dev.pages.dev") ||
+    // Workers static-assets site: popped-dev.parse-nip.workers.dev + version/alias previews
+    hostname === "popped-dev.parse-nip.workers.dev" ||
+    hostname.endsWith("-popped-dev.parse-nip.workers.dev")
   );
 }
 
