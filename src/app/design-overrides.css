@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 #locked-resume [data-design-id="hero.tagline"],
 body [data-design-id="hero.tagline"] {
@@ -159,3 +160,347 @@ to {
 }
 }
 /* popped.studio:end id=mx3o9320zvl7 */
+
+/* popped.studio:start id=mx3obgkhw0oo client=xkx94apk1t9mx3ob by=i broke it — can you push all the content down to the bottom and add a snake game to the banner to boost engagement · make it a real snake game · all the text is a */
+:root {
+  --popped-studio-mx3obgkhw0oo: 1;
+}
+
+@keyframes nitro-shift {
+0% {
+  background-position: 0% 50%;
+}
+
+50% {
+  background-position: 100% 50%;
+}
+
+100% {
+  background-position: 0% 50%;
+}
+}
+
+@keyframes nitro-float {
+0%, 100% {
+  transform: translateY(0);
+}
+
+50% {
+  transform: translateY(-4px);
+}
+}
+
+@keyframes nitro-glow {
+0%, 100% {
+  box-shadow: 0 0 0 1px rgba(88,101,242,.35), 0 0 18px rgba(88,101,242,.25);
+}
+
+50% {
+  box-shadow: 0 0 0 1px rgba(235,69,158,.5), 0 0 28px rgba(235,69,158,.3);
+}
+}
+
+@keyframes snake-path {
+0% {
+  transform: translate(0, 0);
+}
+
+18% {
+  transform: translate(260px, 0);
+}
+
+18.01% {
+  transform: translate(260px, 0);
+}
+
+36% {
+  transform: translate(260px, 84px);
+}
+
+54% {
+  transform: translate(60px, 84px);
+}
+
+72% {
+  transform: translate(60px, 168px);
+}
+
+90% {
+  transform: translate(420px, 168px);
+}
+
+100% {
+  transform: translate(420px, 168px);
+}
+}
+
+@keyframes food-pulse {
+0%, 100% {
+  transform: scale(1);
+  opacity: 1;
+}
+
+50% {
+  transform: scale(1.5);
+  opacity: .7;
+}
+}
+
+body {
+  background: radial-gradient(900px 500px at 10% -10%, rgba(88,101,242,.35), transparent 60%),
+    radial-gradient(800px 500px at 100% 10%, rgba(235,69,158,.25), transparent 60%),
+    radial-gradient(700px 600px at 50% 110%, rgba(87,242,135,.12), transparent 60%),
+    #0b0c14 !important;
+  background-attachment: fixed !important;
+  color: #d7d9ef !important;
+  font-size: 14px !important;
+}
+
+.site-header {
+  background: rgba(14,15,27,.7) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+}
+
+.site-header-design-switch, .site-header-design-locked {
+  background: rgba(255,255,255,.05) !important;
+  color: #c9cdf5 !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+
+#locked-resume {
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+  color: #b9bddb !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#locked-resume h1, #locked-resume h2, #locked-resume h3 {
+  color: #fff !important;
+}
+
+#locked-resume h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+  line-height: 1.05 !important;
+}
+
+#locked-resume h3 {
+  font-size: 15px !important;
+}
+
+#locked-resume > header {
+  position: relative;
+  min-height: 56vh;
+  align-content: end;
+  margin-bottom: 2rem;
+  padding: 2rem !important;
+  border: 2px solid rgba(87,242,135,.45);
+  border-radius: 18px;
+  background: linear-gradient(rgba(87,242,135,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(87,242,135,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(circle at 50% 30%, rgba(88,101,242,.12), transparent 70%),
+    rgba(8,10,18,.88);
+  box-shadow: inset 0 0 40px rgba(87,242,135,.08), 0 0 30px rgba(87,242,135,.12);
+  overflow: hidden;
+}
+
+#locked-resume > header::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #57f287;
+  box-shadow: -28px 0 0 #3fcf72, -56px 0 0 #36b863, -84px 0 0 #2d9f55, -112px 0 0 #247f44, 0 0 18px #57f287;
+  animation: snake-path 10s steps(18, end) infinite;
+  pointer-events: none;
+}
+
+#locked-resume > header::after {
+  content: "";
+  position: absolute;
+  left: 336px;
+  top: 112px;
+  width: 20px;
+  height: 20px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #eb459e;
+  box-shadow: 0 0 16px #eb459e, 0 0 32px rgba(235,69,158,.5);
+  animation: food-pulse 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#locked-resume [data-design-id="hero.title"] {
+  background: linear-gradient(90deg, #5865f2, #eb459e, #57f287, #5865f2);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: nitro-shift 8s ease-in-out infinite;
+  font-weight: 700 !important;
+  position: relative;
+  z-index: 1;
+}
+
+#locked-resume > header > p {
+  font-size: 15px !important;
+}
+
+#locked-resume [data-design-id="hero.tagline"] {
+  color: #cfd3ff !important;
+  position: relative;
+  z-index: 1;
+}
+
+#locked-resume [data-design-id="hero.links"] {
+  position: relative;
+  z-index: 1;
+}
+
+#locked-resume .locked-resume-links a {
+  color: #8ea1ff !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px !important;
+  text-decoration: none !important;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(88,101,242,.12);
+  border: 1px solid rgba(88,101,242,.3);
+  margin-right: 4px;
+  transition: all .2s;
+}
+
+#locked-resume .locked-resume-links a:hover {
+  color: #fff !important;
+  background: rgba(88,101,242,.4);
+  box-shadow: 0 0 16px rgba(88,101,242,.6);
+}
+
+#locked-resume > section {
+  border: 1px solid rgba(255,255,255,.08) !important;
+  background: linear-gradient(160deg, rgba(30,32,56,.7), rgba(16,17,30,.7));
+  border-radius: 18px;
+  padding: 1.5rem !important;
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(8px);
+  transition: transform .25s, border-color .25s;
+}
+
+#locked-resume > section:hover {
+  border-color: rgba(88,101,242,.5) !important;
+  transform: translateY(-2px);
+}
+
+#locked-resume > section > h2 {
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .14em !important;
+  font-size: 11px !important;
+  color: #8ea1ff !important;
+}
+
+#locked-resume > section > h2::before {
+  content: "//";
+  margin-right: .6em;
+  color: #eb459e;
+}
+
+#locked-resume #experience li, #locked-resume #projects li, #locked-resume #education li {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px;
+  padding: .9rem 1.05rem;
+  transition: transform .2s, border-color .2s, background .2s;
+}
+
+#locked-resume #experience li:hover, #locked-resume #projects li:hover, #locked-resume #education li:hover {
+  transform: translateY(-3px);
+  background: rgba(88,101,242,.1);
+  border-color: rgba(88,101,242,.6);
+  animation: nitro-glow 3s ease-in-out infinite;
+}
+
+#locked-resume li time {
+  font-family: 'JetBrains Mono', monospace;
+  color: #7f86b8 !important;
+  font-size: 11px !important;
+}
+
+#locked-resume #projects h3 a {
+  color: #fff;
+}
+
+#locked-resume #projects h3 a:hover {
+  color: #eb9fd0;
+}
+
+#locked-resume #skills ul {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: .5rem !important;
+}
+
+#locked-resume #skills li {
+  display: inline-block;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  font-size: 12px;
+  background: linear-gradient(135deg, rgba(88,101,242,.25), rgba(235,69,158,.18));
+  border: 1px solid rgba(255,255,255,.12);
+  transition: transform .2s, box-shadow .2s;
+}
+
+#locked-resume #skills li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(88,101,242,.4);
+}
+
+#locked-resume #achievements li::before {
+  background: linear-gradient(135deg, #5865f2, #eb459e) !important;
+  box-shadow: 0 0 8px #5865f2;
+}
+
+#locked-resume #contact li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+#locked-resume > section:nth-of-type(odd) h2 {
+  animation: nitro-float 5s ease-in-out infinite;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+#locked-resume *, #locked-resume > header::before, #locked-resume > header::after {
+  animation: none !important;
+}
+}
+
+@media (max-width: 720px) {
+#locked-resume > section {
+  padding: 1.1rem !important;
+  border-radius: 14px;
+}
+
+#locked-resume > header {
+  min-height: 40vh;
+  padding: 1.25rem !important;
+}
+
+#locked-resume > header::before {
+  animation-name: none;
+}
+}
+/* popped.studio:end id=mx3obgkhw0oo */
