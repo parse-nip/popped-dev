@@ -1,254 +1,18 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Input } from "@/components/ui/input";
-import { DesignSwitchPreview } from "@/components/community/DesignSwitchPreview";
 import { useStudio } from "@/components/studio/StudioProvider";
+import { AI_CURSOR_COLOR, AI_CURSOR_NAME } from "@/components/studio/AiCursor";
 
 export const WELCOME_DISMISSED_KEY = "popped.dev:welcome-dismissed";
 
-const STEPS = [
-  {
-    id: "hello",
-    eyebrow: "Welcome",
-    title: "A portfolio you can redesign",
-    body: "Describe a look and watch the AI restyle this page live. Career facts stay protected; when you like it, publish it with your name on it.",
-    variant: "hello" as const,
-  },
-  {
-    id: "layers",
-    eyebrow: "Two layers",
-    title: "Style freely. Facts stay locked.",
-    variant: "layers" as const,
-  },
-  {
-    id: "boot",
-    eyebrow: "Design mode",
-    title: "Flip the switch. Wait for boot.",
-    body: "First launch takes 30–90 seconds.",
-    variant: "boot" as const,
-  },
-  {
-    id: "edit",
-    eyebrow: "Edit",
-    title: "Click. Describe. Preview.",
-    variant: "edit" as const,
-  },
-  {
-    id: "publish",
-    eyebrow: "Publish",
-    title: "Ship styling to GitHub",
-    body: "Presentation files only — never locked resume facts.",
-    variant: "publish" as const,
-  },
-  {
-    id: "name",
-    eyebrow: "Credit",
-    title: "What name should we show?",
-    variant: "name" as const,
-  },
-] as const;
-
 function readWelcomeDismissed(): boolean {
-  if (typeof window === "undefined") return false;
-  return localStorage.getItem(WELCOME_DISMISSED_KEY) === "true";
-}
-
-type WelcomeStepVariant = (typeof STEPS)[number]["variant"];
-
-function VisualChip({ children }: { children: ReactNode }) {
-  return <span className="welcome-visual-chip">{children}</span>;
-}
-
-function StepVisual({
-  variant,
-  name,
-  onNameChange,
-  nameError,
-}: {
-  variant: WelcomeStepVariant;
-  name: string;
-  onNameChange: (value: string) => void;
-  nameError?: string | null;
-}) {
-  if (variant === "hello") {
-    return (
-      <div className="welcome-step-visual welcome-visual-mosaic" aria-hidden="true">
-        <div className="welcome-visual-mosaic-pane welcome-visual-mosaic-pane--editable">
-          <p className="welcome-visual-mosaic-label">Presentation</p>
-          <div className="welcome-visual-mosaic-blocks">
-            <span className="welcome-visual-block welcome-visual-block--wide" />
-            <span className="welcome-visual-block" />
-            <span className="welcome-visual-block welcome-visual-block--accent" />
-          </div>
-          <div className="welcome-visual-chip-row">
-            <VisualChip>Layout</VisualChip>
-            <VisualChip>Type</VisualChip>
-            <VisualChip>Motion</VisualChip>
-          </div>
-        </div>
-        <div className="welcome-visual-mosaic-pane welcome-visual-mosaic-pane--locked">
-          <p className="welcome-visual-mosaic-label">Facts</p>
-          <div className="welcome-visual-fact-lines">
-            <span />
-            <span />
-            <span className="welcome-visual-fact-lines-short" />
-          </div>
-          <span className="protected-badge">
-            <span aria-hidden="true">🔒</span>
-            <span>Protected</span>
-          </span>
-        </div>
-      </div>
-    );
+  try {
+    return localStorage.getItem(WELCOME_DISMISSED_KEY) === "true";
+  } catch {
+    return false;
   }
-
-  if (variant === "layers") {
-    return (
-      <div className="welcome-step-visual welcome-step-visual--boundary">
-        <div className="welcome-step-boundary-row">
-          <span className="editable-badge">Presentation editable</span>
-          <h3 className="welcome-visual-heading">You can change</h3>
-          <div className="welcome-visual-chip-row">
-            <VisualChip>CSS & layout</VisualChip>
-            <VisualChip>Typography</VisualChip>
-            <VisualChip>Cards & motion</VisualChip>
-          </div>
-        </div>
-        <div className="welcome-step-boundary-row">
-          <span className="protected-badge">
-            <span aria-hidden="true">🔒</span>
-            <span>Facts protected</span>
-          </span>
-          <h3 className="welcome-visual-heading">Always locked</h3>
-          <div className="welcome-visual-chip-row">
-            <VisualChip>Jobs & dates</VisualChip>
-            <VisualChip>Education</VisualChip>
-            <VisualChip>Projects</VisualChip>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "boot") {
-    return (
-      <div className="welcome-step-visual welcome-visual-boot">
-        <div className="welcome-step-design-bar">
-          <span className="welcome-step-design-wordmark">popped.dev</span>
-          <DesignSwitchPreview active />
-        </div>
-        <ol className="welcome-visual-timeline">
-          <li className="welcome-visual-timeline-item welcome-visual-timeline-item--active">
-            <span className="welcome-visual-timeline-marker">1</span>
-            <div>
-              <h3 className="welcome-visual-heading">Boot</h3>
-              <p className="welcome-visual-caption">Install packages</p>
-            </div>
-          </li>
-          <li className="welcome-visual-timeline-item">
-            <span className="welcome-visual-timeline-marker">2</span>
-            <div>
-              <h3 className="welcome-visual-heading">Preview</h3>
-              <p className="welcome-visual-caption">Start dev server</p>
-            </div>
-          </li>
-          <li className="welcome-visual-timeline-item">
-            <span className="welcome-visual-timeline-marker">3</span>
-            <div>
-              <h3 className="welcome-visual-heading">Ready</h3>
-              <p className="welcome-visual-caption">Cursor becomes selector</p>
-            </div>
-          </li>
-        </ol>
-        <div className="welcome-visual-status-bar">
-          <span className="welcome-visual-status-dot" />
-          <span>Preparing design mode…</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "edit") {
-    return (
-      <div className="welcome-step-visual welcome-visual-edit" aria-hidden="true">
-        <div className="welcome-visual-edit-page">
-          <span className="welcome-visual-block welcome-visual-block--wide" />
-          <span className="welcome-visual-edit-target">
-            <span className="welcome-visual-edit-ring" />
-            <span className="welcome-visual-block welcome-visual-block--tall" />
-          </span>
-          <span className="welcome-visual-block" />
-        </div>
-        <div className="welcome-visual-edit-chat">
-          <span className="welcome-visual-edit-cursor" />
-          <span>Make this a card grid with softer shadows</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "publish") {
-    return (
-      <div className="welcome-step-visual welcome-visual-publish">
-        <div className="welcome-visual-publish-bar">
-          <span className="welcome-step-design-wordmark">popped.dev</span>
-          <span className="welcome-visual-publish-btn">Publish to GitHub</span>
-        </div>
-        <ol className="welcome-visual-publish-flow">
-          <li>
-            <span className="welcome-step-github-step">1</span>
-            <span>Commit styling files</span>
-          </li>
-          <li>
-            <span className="welcome-step-github-step">2</span>
-            <span>Deploy to popped.dev</span>
-          </li>
-          <li>
-            <span className="welcome-step-github-step">3</span>
-            <span>Hover shows your credit</span>
-          </li>
-        </ol>
-      </div>
-    );
-  }
-
-  return (
-    <div className="welcome-step-visual welcome-visual-name">
-      <div className="welcome-visual-name-preview">
-        <div className="welcome-step-contrib-card">
-          <p className="welcome-step-contrib-label">Experience</p>
-          <p className="welcome-step-contrib-title">Software Engineer</p>
-        </div>
-        <div className="welcome-step-contrib-tooltip" aria-hidden="true">
-          <span className="welcome-step-contrib-tooltip-label">Styled by</span>
-          <span className="welcome-step-contrib-tooltip-name">you</span>
-        </div>
-      </div>
-      <div className="welcome-visual-name-form">
-        <label htmlFor="contributor-name" className="locked-intro-field-label">
-          Your name
-        </label>
-        <Input
-          id="contributor-name"
-          placeholder="How should we credit you?"
-          value={name}
-          onChange={(e) => onNameChange(e.target.value)}
-          className="locked-intro-input"
-          aria-invalid={Boolean(nameError)}
-          aria-describedby={nameError ? "contributor-name-error" : undefined}
-        />
-        {nameError ? (
-          <p id="contributor-name-error" className="contributor-name-error" role="alert">
-            {nameError}
-          </p>
-        ) : (
-          <p className="locked-intro-helper">Required before the agent can publish.</p>
-        )}
-      </div>
-    </div>
-  );
 }
 
 function useIsClient() {
@@ -259,17 +23,63 @@ function useIsClient() {
   );
 }
 
+/** Tiny canvas: a resume card, an AI selection frame, and the AI cursor. */
+function WelcomeCanvas() {
+  return (
+    <div className="fw-canvas" aria-hidden="true">
+      <div className="fw-card">
+        <div className="fw-line fw-line--title" />
+        <div className="fw-line fw-line--w70" />
+        <div className="fw-target">
+          <div className="fw-line fw-line--accent" />
+          <div className="fw-line fw-line--w55" />
+          <span className="fw-target-label">Experience</span>
+          <i className="fw-h fw-h--tl" />
+          <i className="fw-h fw-h--tr" />
+          <i className="fw-h fw-h--bl" />
+          <i className="fw-h fw-h--br" />
+        </div>
+        <div className="fw-line fw-line--w80" />
+        <div className="fw-line fw-line--w40" />
+      </div>
+      <div className="fw-cursor" style={{ color: AI_CURSOR_COLOR }}>
+        <svg width="22" height="22" viewBox="5 5 21 21" fill="none">
+          <path
+            d="M11.8924 23.7113L7.33378 7.71982C7.0984 6.89409 7.95602 6.18106 8.73584 6.55413L23.8385 13.7792C24.6416 14.1634 24.5812 15.3159 23.7425 15.6131L17.5312 17.8139C17.3056 17.8938 17.1164 18.0511 16.9978 18.2574L13.7318 23.9361C13.2908 24.7029 12.1347 24.5616 11.8924 23.7113Z"
+            fill="currentColor"
+            stroke="#fff"
+            strokeWidth="1.6"
+          />
+        </svg>
+        <span style={{ background: AI_CURSOR_COLOR }}>{AI_CURSOR_NAME}</span>
+      </div>
+      <div className="fw-lock">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z" />
+        </svg>
+        Facts protected
+      </div>
+    </div>
+  );
+}
+
 function WelcomeIntroDialog() {
   const [open, setOpen] = useState(() => !readWelcomeDismissed());
   const studio = useStudio();
-  const step = STEPS[0];
 
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismissWelcome();
+      if (event.key === "Escape") {
+        try {
+          localStorage.setItem(WELCOME_DISMISSED_KEY, "true");
+        } catch {
+          // ignore
+        }
+        setOpen(false);
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -278,80 +88,45 @@ function WelcomeIntroDialog() {
     };
   }, [open]);
 
-  function dismissWelcome() {
+  function dismiss(startDesigning: boolean) {
     try {
       localStorage.setItem(WELCOME_DISMISSED_KEY, "true");
     } catch {
       // private mode — the intro just shows again next time
     }
     setOpen(false);
+    if (startDesigning) studio.setView("open");
   }
 
-  function startDesigning() {
-    dismissWelcome();
-    studio.setView("open");
-  }
-
-  if (!open) {
-    return null;
-  }
+  if (!open) return null;
 
   return createPortal(
-    <div className="welcome-start">
-      <div
-        className="welcome-start-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Welcome to popped.dev"
-      >
-        <button
-          type="button"
-          className="welcome-start-close"
-          onClick={dismissWelcome}
-          aria-label="Close welcome dialog"
-        >
-          ×
-        </button>
-
-        <div className="welcome-steps">
-          <div className="welcome-step-frame">
-            <div className="welcome-step-copy">
-              <p className="welcome-steps-eyebrow">{step.eyebrow}</p>
-              <h2 className="welcome-steps-title">{step.title}</h2>
-              <p className="welcome-steps-body">{step.body}</p>
-            </div>
-            <StepVisual variant={step.variant} name="" onNameChange={() => {}} />
-          </div>
+    <div className="fw-welcome" onMouseDown={(event) => event.target === event.currentTarget && dismiss(false)}>
+      <div className="fw-dialog" role="dialog" aria-modal="true" aria-labelledby="fw-title">
+        <WelcomeCanvas />
+        <div className="fw-copy">
+          <h2 id="fw-title">Redesign this portfolio</h2>
+          <p>
+            Tell popped AI how it should look and watch it restyle the page live. The facts stay locked — only the
+            presentation changes. Like it? Publish it with your name on it.
+          </p>
         </div>
-
-        <footer className="welcome-start-footer">
-          <div className="welcome-start-footer-left">
-            <span aria-hidden="true" />
-          </div>
-          <div className="welcome-start-footer-right">
-            <button type="button" className="welcome-start-action welcome-start-action--skip" onClick={dismissWelcome}>
-              Look around
-            </button>
-            <button
-              type="button"
-              className="welcome-start-action welcome-start-action--continue"
-              onClick={startDesigning}
-              autoFocus
-            >
-              Start designing
-            </button>
-          </div>
-        </footer>
+        <div className="fw-actions">
+          <button type="button" className="fx-btn fx-btn--secondary" onClick={() => dismiss(false)}>
+            Look around
+          </button>
+          <button type="button" className="fx-btn fx-btn--primary" onClick={() => dismiss(true)} autoFocus>
+            Start designing
+          </button>
+        </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
 
 export function WelcomeIntro() {
   const mounted = useIsClient();
-  if (!mounted) {
-    return null;
-  }
+  if (!mounted) return null;
   return <WelcomeIntroDialog />;
 }

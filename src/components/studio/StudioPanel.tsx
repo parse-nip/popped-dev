@@ -1,61 +1,58 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useStudio } from "@/components/studio/StudioProvider";
+import { useStudio, type StudioMessage } from "@/components/studio/StudioProvider";
 import { useDesignMode } from "@/components/design/DesignModeContext";
 import { readContributorName, writeContributorName } from "@/lib/contributor-name";
 import { contributorNameErrorMessage } from "@shared/contributor-name-validation";
-import { AI_CURSOR_COLOR, AI_CURSOR_NAME } from "@/components/studio/AiCursor";
+import { AI_CURSOR_COLOR } from "@/components/studio/AiCursor";
+import { Glyph, STUDIO_ICONS, StudioToolbar } from "@/components/studio/StudioToolbar";
 
 const STARTERS = [
-  "Make this feel like a research lab",
-  "Turn the experience into a timeline",
-  "Editorial magazine typography",
-  "Dark mode with a soft glow",
-  "Make the projects a grid of cards",
-  "Feel like a Linear changelog",
+  { label: "Research lab notebook", prompt: "Make this feel like a research lab notebook" },
+  { label: "Experience as a timeline", prompt: "Turn the experience section into a timeline" },
+  { label: "Editorial magazine type", prompt: "Give it editorial, magazine-style typography" },
+  { label: "Dark mode, soft glow", prompt: "Dark mode with a soft glow" },
+  { label: "Projects as cards", prompt: "Make the projects a grid of cards" },
+  { label: "Linear changelog", prompt: "Make it feel like a Linear changelog" },
 ];
 
-const FOLLOW_UPS = ["More contrast", "Tighter spacing", "Add subtle motion", "Try a different font", "Make it bolder"];
+const FOLLOW_UPS = ["More contrast", "Tighter spacing", "Add subtle motion", "Different font", "Bolder"];
 
-function Icon({ d, size = 16 }: { d: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
-  );
-}
-
-const ICONS = {
-  undo: "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",
-  redo: "m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3",
-  reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
+const ICON = {
+  chevron: "m7 10 5 5 5-5",
   close: "M18 6 6 18M6 6l12 12",
-  minimize: "M5 12h14",
-  send: "M12 19V5M5 12l7-7 7 7",
-  stop: "M7 7h10v10H7z",
-  target: "M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
-  lock: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z",
-  build: "m14.7 6.3 3 3M4 20l4.5-1 10.2-10.2a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z",
+  reset: "M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.5M3.5 4v4.5H8",
+  target: "M12 3v3m0 12v3M3 12h3m12 0h3M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
+  send: "M12 19V5m-6 6 6-6 6 6",
+  stop: "M8 8h8v8H8z",
+  copy: "M9 9h10v10H9zM5 15V5h10",
+  build: "M14.5 6.5 17.5 9.5M4 20l4.4-1L19 8.4a2.1 2.1 0 0 0-3-3L5.4 16 4 20Z",
+  frame: "M8 4v16M16 4v16M4 8h16M4 16h16",
+  lock: "M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z",
 };
 
-function PublishBox() {
-  const { publish, publishState, hasDraft, running } = useStudio();
-  const [name, setName] = useState(() => readContributorName());
-  const [asking, setAsking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "Y";
+  return (parts[0][0] + (parts[1]?.[0] ?? "")).toUpperCase();
+}
 
-  if (publishState.status === "done") {
-    const url = publishState.result.prUrl ?? publishState.result.commitUrl;
-    return (
-      <div className="studio-publish studio-publish--done">
-        <span>Published — it will be live in a minute or two.</span>
-        <a href={url} target="_blank" rel="noopener noreferrer">
-          View on GitHub ↗
-        </a>
-      </div>
-    );
-  }
+function timeAgo(at: number): string {
+  if (!at) return "Original";
+  const s = Math.max(1, Math.round((Date.now() - at) / 1000));
+  if (s < 60) return "Just now";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}
+
+function PublishPopover({ onClose }: { onClose: () => void }) {
+  const { publish } = useStudio();
+  const [name, setName] = useState(() => readContributorName());
+  const [error, setError] = useState<string | null>(null);
 
   function submit() {
     const result = writeContributorName(name);
@@ -63,211 +60,302 @@ function PublishBox() {
       setError(contributorNameErrorMessage(result.error));
       return;
     }
-    setError(null);
-    setAsking(false);
+    onClose();
     void publish(result.name);
   }
 
-  if (asking) {
-    return (
-      <form
-        className="studio-publish studio-publish--ask"
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
+  return (
+    <form
+      className="fx-popover"
+      onSubmit={(event) => {
+        event.preventDefault();
+        submit();
+      }}
+    >
+      <p className="fx-popover-title">Publish to popped.dev</p>
+      <p className="fx-popover-body">Your styles ship to the live site with your name on them. Facts stay as they are.</p>
+      <label className="fx-field-label" htmlFor="fx-credit">
+        Credit
+      </label>
+      <input
+        id="fx-credit"
+        className="fx-input"
+        value={name}
+        autoFocus
+        maxLength={80}
+        placeholder="Your name or handle"
+        onChange={(event) => {
+          setName(event.target.value);
+          setError(null);
         }}
-      >
-        <label htmlFor="studio-credit">Credit this design to</label>
-        <div className="studio-publish-row">
-          <input
-            id="studio-credit"
-            className="studio-input"
-            value={name}
-            autoFocus
-            maxLength={80}
-            placeholder="Your name or handle"
-            onChange={(event) => {
-              setName(event.target.value);
-              setError(null);
-            }}
-          />
-          <button type="submit" className="studio-btn studio-btn--primary">
-            Publish
-          </button>
-        </div>
-        {error ? <p className="studio-publish-error">{error}</p> : null}
-        <button type="button" className="studio-link" onClick={() => setAsking(false)}>
+      />
+      {error ? <p className="fx-error">{error}</p> : null}
+      <div className="fx-popover-actions">
+        <button type="button" className="fx-btn fx-btn--secondary" onClick={onClose}>
           Cancel
         </button>
-      </form>
-    );
-  }
+        <button type="submit" className="fx-btn fx-btn--primary">
+          Publish
+        </button>
+      </div>
+    </form>
+  );
+}
 
+function Message({ message, userInitials }: { message: StudioMessage; userInitials: string }) {
+  const isUser = message.role === "user";
   return (
-    <div className="studio-publish">
-      {publishState.status === "error" ? <p className="studio-publish-error">{publishState.message}</p> : null}
-      <button
-        type="button"
-        className="studio-btn studio-btn--primary studio-btn--block"
-        disabled={!hasDraft || running || publishState.status === "publishing"}
-        onClick={() => setAsking(true)}
-        title={hasDraft ? "Ship this look to popped.dev" : "Make a change first"}
+    <div className={`fx-msg fx-msg--${message.role}`}>
+      <span
+        className="fx-msg-avatar"
+        style={isUser ? undefined : { background: message.role === "error" ? "#F24822" : AI_CURSOR_COLOR }}
+        aria-hidden="true"
       >
-        {publishState.status === "publishing" ? "Publishing…" : "Publish this design"}
-      </button>
+        {isUser ? userInitials : "AI"}
+      </span>
+      <div className="fx-msg-body">
+        <div className="fx-msg-meta">
+          <strong>{isUser ? "You" : message.role === "error" ? "Something went wrong" : "popped AI"}</strong>
+          {isUser && message.note ? <span className="fx-tag">{message.note}</span> : null}
+        </div>
+        <p>{message.text}</p>
+        {!isUser && message.note ? <p className="fx-msg-note">{message.note}</p> : null}
+      </div>
     </div>
   );
 }
 
-export function StudioPanel() {
+function CssView() {
+  const { current } = useStudio();
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="fx-code">
+      <div className="fx-code-head">
+        <span>CSS</span>
+        <button
+          type="button"
+          className="fx-icon-btn"
+          aria-label="Copy CSS"
+          disabled={!current.css}
+          onClick={() => {
+            void navigator.clipboard?.writeText(current.css);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1200);
+          }}
+        >
+          {copied ? <span className="fx-copied">Copied</span> : <Glyph d={ICON.copy} size={15} />}
+        </button>
+      </div>
+      <pre>{current.css || "/* No changes yet — ask the AI for a look. */"}</pre>
+    </div>
+  );
+}
+
+export function StudioPanel({ codeOpen, onToggleCode }: { codeOpen: boolean; onToggleCode: () => void }) {
   const studio = useStudio();
   const { setMode } = useDesignMode();
   const [input, setInput] = useState("");
+  const [tab, setTab] = useState<"design" | "history">("design");
+  const [publishing, setPublishing] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const { view, messages, running, plan, selection } = studio;
+  const { view, messages, running, plan, selection, versions, index, publishState } = studio;
+  const userInitials = initials(readContributorName());
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages.length, running, plan]);
+  }, [messages.length, running, plan, tab]);
 
   useEffect(() => {
     if (view === "open") window.setTimeout(() => inputRef.current?.focus(), 60);
-  }, [view]);
+  }, [view, studio.focusKey, selection]);
 
-  useEffect(() => {
-    if (selection) inputRef.current?.focus();
-  }, [selection]);
-
-  if (view === "closed") return null;
-
-  if (view === "minimized") {
-    return (
-      <div className="studio-mini" data-studio-ui data-design-select-ui>
-        <span className="studio-mini-dot" style={{ background: AI_CURSOR_COLOR }} />
-        <span>Previewing your design</span>
-        <button type="button" className="studio-btn studio-btn--ghost" onClick={() => studio.setView("open")}>
-          Keep editing
-        </button>
-      </div>
-    );
-  }
+  if (view !== "open") return null;
 
   function submit(text?: string) {
     const prompt = (text ?? input).trim();
     if (!prompt || running) return;
     setInput("");
+    setTab("design");
     void studio.send(prompt);
   }
 
-  const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
-  const showStarters = messages.length === 0;
+  const last = messages[messages.length - 1];
+  const publishLabel = publishState.status === "publishing" ? "Publishing…" : "Publish";
+  const publishUrl =
+    publishState.status === "done" ? (publishState.result.prUrl ?? publishState.result.commitUrl) : null;
 
   return (
-    <aside className="studio-panel" data-studio-ui data-design-select-ui aria-label="Design studio">
-      <header className="studio-panel-head">
-        <div className="studio-panel-title">
-          <span className="studio-avatar" style={{ background: AI_CURSOR_COLOR }} aria-hidden="true">
-            ✦
+    <aside className="fx-panel" data-studio-ui data-design-select-ui aria-label="Design panel">
+      {/* Top bar — like Figma's avatar row + Share */}
+      <div className="fx-topbar">
+        <div className="fx-avatars" title="You and popped AI are editing">
+          <span className="fx-avatar fx-avatar--user">{userInitials}</span>
+          <span className="fx-avatar" style={{ background: AI_CURSOR_COLOR }}>
+            AI
           </span>
-          <div>
-            <strong>Studio</strong>
-            <span className="studio-panel-sub">Redesign this page with {AI_CURSOR_NAME}</span>
-          </div>
         </div>
-        <div className="studio-panel-tools">
-          <button type="button" className="studio-icon-btn" onClick={studio.undo} disabled={!studio.canUndo} aria-label="Undo" title="Undo">
-            <Icon d={ICONS.undo} />
+        <div className="fx-topbar-actions">
+          <button
+            type="button"
+            className="fx-btn fx-btn--primary fx-btn--sm"
+            disabled={!studio.hasDraft || running || publishState.status === "publishing"}
+            onClick={() => setPublishing((v) => !v)}
+          >
+            {publishLabel}
           </button>
-          <button type="button" className="studio-icon-btn" onClick={studio.redo} disabled={!studio.canRedo} aria-label="Redo" title="Redo">
-            <Icon d={ICONS.redo} />
-          </button>
-          <button type="button" className="studio-icon-btn" onClick={studio.reset} disabled={!studio.hasDraft || running} aria-label="Start over" title="Start over">
-            <Icon d={ICONS.reset} />
-          </button>
-          <button type="button" className="studio-icon-btn" onClick={() => studio.setView("minimized")} aria-label="Hide panel and preview" title="Hide panel">
-            <Icon d={ICONS.minimize} />
-          </button>
-          <button type="button" className="studio-icon-btn" onClick={() => studio.setView("closed")} aria-label="Close studio" title="Close">
-            <Icon d={ICONS.close} />
+          <button type="button" className="fx-icon-btn" aria-label="Close design mode" onClick={() => studio.setView("closed")}>
+            <Glyph d={ICON.close} size={16} />
           </button>
         </div>
-      </header>
-
-      <div className="studio-badges">
-        <span className="studio-badge studio-badge--editable">✦ Presentation editable</span>
-        <span className="studio-badge studio-badge--protected">
-          <Icon d={ICONS.lock} size={12} /> Facts protected
-        </span>
+        {publishing ? <PublishPopover onClose={() => setPublishing(false)} /> : null}
       </div>
 
-      <div className="studio-thread" ref={listRef}>
-        {showStarters ? (
-          <div className="studio-empty">
-            <p className="studio-empty-title">What should this page feel like?</p>
-            <p className="studio-empty-body">
-              Describe a vibe or click anything on the page to focus on it. Changes appear live — undo anytime.
-            </p>
-            <div className="studio-chips">
-              {STARTERS.map((s) => (
-                <button key={s} type="button" className="studio-chip" onClick={() => submit(s)}>
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : null}
-
-        {messages.map((m) => (
-          <div key={m.id} className={`studio-msg studio-msg--${m.role}`}>
-            {m.role === "user" && m.note ? <span className="studio-msg-context">◎ {m.note}</span> : null}
-            <p>{m.text}</p>
-            {m.role !== "user" && m.note ? <span className="studio-msg-note">{m.note}</span> : null}
-          </div>
-        ))}
-
-        {running ? (
-          <div className="studio-msg studio-msg--status" aria-live="polite">
-            <span className="studio-typing" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <p>{plan ?? "Looking at the page…"}</p>
-          </div>
-        ) : null}
-
-        {!running && lastAssistant && messages[messages.length - 1]?.role === "assistant" ? (
-          <div className="studio-chips studio-chips--follow">
-            {FOLLOW_UPS.map((s) => (
-              <button key={s} type="button" className="studio-chip" onClick={() => submit(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
-        ) : null}
+      <div className="fx-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "design"} className="fx-tab" onClick={() => setTab("design")}>
+          Design
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "history"} className="fx-tab" onClick={() => setTab("history")}>
+          History
+        </button>
+        <span className="fx-tabs-meta">{index === 0 ? "Original" : `v${index}`}</span>
       </div>
 
-      <div className="studio-composer">
-        {selection ? (
-          <div className="studio-selection">
-            <span>
-              <Icon d={ICONS.target} size={13} /> {selection.label}
-            </span>
-            <button type="button" aria-label="Clear selection" onClick={() => studio.setSelection(null)}>
-              ×
+      {publishState.status === "done" && publishUrl ? (
+        <div className="fx-banner fx-banner--ok">
+          <span>Published — live in a minute or two.</span>
+          <a href={publishUrl} target="_blank" rel="noopener noreferrer">
+            View commit
+          </a>
+        </div>
+      ) : publishState.status === "error" ? (
+        <div className="fx-banner fx-banner--error">{publishState.message}</div>
+      ) : null}
+
+      {/* Selection header — like "Frame ⌄" */}
+      <div className="fx-section fx-section--head">
+        <div className="fx-selection">
+          <Glyph d={selection ? ICON.frame : ICON.target} size={14} />
+          <span className="fx-selection-name">{selection ? selection.label : "Whole page"}</span>
+          {selection ? (
+            <button type="button" className="fx-chip-x" aria-label="Clear selection" onClick={() => studio.setSelection(null)}>
+              <Glyph d={ICON.close} size={12} />
             </button>
+          ) : null}
+        </div>
+        <div className="fx-section-tools">
+          <button
+            type="button"
+            className={`fx-icon-btn${codeOpen ? " fx-icon-btn--on" : ""}`}
+            aria-label="View CSS"
+            aria-pressed={codeOpen}
+            onClick={onToggleCode}
+          >
+            <Glyph d={STUDIO_ICONS.code} size={16} />
+          </button>
+          <button type="button" className="fx-icon-btn" aria-label="Start over" disabled={!studio.hasDraft || running} onClick={studio.reset}>
+            <Glyph d={ICON.reset} size={15} />
+          </button>
+        </div>
+      </div>
+
+      <div className="fx-scroll" ref={listRef}>
+        {codeOpen ? <CssView /> : null}
+
+        {tab === "history" ? (
+          <div className="fx-section">
+            <p className="fx-section-title">Versions</p>
+            <ul className="fx-list">
+              {[...versions.keys()].reverse().map((i) => {
+                const v = versions[i];
+                return (
+                  <li key={`${i}-${v.at}`}>
+                    <button
+                      type="button"
+                      className={`fx-row${i === index ? " fx-row--active" : ""}`}
+                      onClick={() => studio.goTo(i)}
+                      disabled={running}
+                    >
+                      <span className="fx-row-dot" aria-hidden="true" />
+                      <span className="fx-row-text">{i === 0 ? "Original site" : v.prompt ?? `Version ${i}`}</span>
+                      <span className="fx-row-meta">{timeAgo(v.at)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         ) : (
-          <p className="studio-hint">Tip: click anything on the page to focus the AI on it.</p>
+          <>
+            {messages.length === 0 ? (
+              <div className="fx-section fx-intro">
+                <p className="fx-intro-title">Describe a look</p>
+                <p className="fx-intro-body">
+                  popped AI restyles the page live. Select an element first to focus it — right-click for quick actions.
+                </p>
+                <div className="fx-facts">
+                  <Glyph d={ICON.lock} size={13} />
+                  <span>Facts are protected — only presentation changes.</span>
+                </div>
+              </div>
+            ) : (
+              <div className="fx-thread">
+                {messages.map((m) => (
+                  <Message key={m.id} message={m} userInitials={userInitials} />
+                ))}
+                {running ? (
+                  <div className="fx-msg fx-msg--status" aria-live="polite">
+                    <span className="fx-msg-avatar fx-msg-avatar--pulse" style={{ background: AI_CURSOR_COLOR }} aria-hidden="true">
+                      AI
+                    </span>
+                    <div className="fx-msg-body">
+                      <div className="fx-msg-meta">
+                        <strong>popped AI</strong>
+                        <span className="fx-working">working</span>
+                      </div>
+                      <p>{plan ?? "Reading the page…"}</p>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            )}
+
+            {!running && (messages.length === 0 || last?.role !== "user") ? (
+              <div className="fx-section">
+                <p className="fx-section-title">{messages.length === 0 ? "Try" : "Refine"}</p>
+                {messages.length === 0 ? (
+                  <ul className="fx-list">
+                    {STARTERS.map((s) => (
+                      <li key={s.label}>
+                        <button type="button" className="fx-row" onClick={() => submit(s.prompt)}>
+                          <Glyph d={STUDIO_ICONS.sparkle} size={15} />
+                          <span className="fx-row-text">{s.label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="fx-pills">
+                    {FOLLOW_UPS.map((s) => (
+                      <button key={s} type="button" className="fx-pill" onClick={() => submit(s)}>
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : null}
+          </>
         )}
-        <div className="studio-input-wrap">
+      </div>
+
+      <div className="fx-composer">
+        <div className="fx-field">
           <textarea
             ref={inputRef}
-            className="studio-textarea"
             rows={2}
             value={input}
-            placeholder={selection ? `What should change about ${selection.label}?` : "Ask the AI to redesign the portfolio…"}
+            placeholder={selection ? `Change ${selection.label}…` : "Ask popped AI to redesign the page…"}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
@@ -277,31 +365,40 @@ export function StudioPanel() {
             }}
           />
           {running ? (
-            <button type="button" className="studio-send" onClick={studio.stop} aria-label="Stop">
-              <Icon d={ICONS.stop} size={14} />
+            <button type="button" className="fx-send" onClick={studio.stop} aria-label="Stop">
+              <Glyph d={ICON.stop} size={14} stroke={2} />
             </button>
           ) : (
-            <button type="button" className="studio-send" onClick={() => submit()} disabled={!input.trim()} aria-label="Send">
-              <Icon d={ICONS.send} size={15} />
+            <button type="button" className="fx-send" onClick={() => submit()} disabled={!input.trim()} aria-label="Send">
+              <Glyph d={ICON.send} size={15} stroke={2} />
             </button>
           )}
         </div>
-      </div>
-
-      <footer className="studio-foot">
-        <PublishBox />
         <button
           type="button"
-          className="studio-link"
-          title="Runs the full site in your browser so the AI can add real components (slower to start)"
+          className="fx-row fx-row--build"
           onClick={() => {
             studio.setView("closed");
             setMode("design");
           }}
         >
-          <Icon d={ICONS.build} size={13} /> Need new components? Open Build mode
+          <Glyph d={ICON.build} size={15} />
+          <span className="fx-row-text">Build new components</span>
+          <span className="fx-badge">Beta</span>
         </button>
-      </footer>
+      </div>
     </aside>
+  );
+}
+
+/** Panel + floating toolbar (they share the CSS view toggle). */
+export function StudioChrome() {
+  const [codeOpen, setCodeOpen] = useState(false);
+  const toggle = () => setCodeOpen((v) => !v);
+  return (
+    <>
+      <StudioPanel codeOpen={codeOpen} onToggleCode={toggle} />
+      <StudioToolbar codeOpen={codeOpen} onToggleCode={toggle} />
+    </>
   );
 }

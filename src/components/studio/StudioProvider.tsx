@@ -31,6 +31,7 @@ import { createPortal } from "react-dom";
 import { AiCursor, type AiCursorState } from "@/components/studio/AiCursor";
 
 export type StudioView = "closed" | "open" | "minimized";
+export type StudioTool = "select" | "hand";
 
 export type StudioVersion = { css: string; prompt?: string; reply?: string; at: number };
 
@@ -71,7 +72,13 @@ type StudioContextValue = {
   messages: StudioMessage[];
   running: boolean;
   plan: string | null;
-  send: (prompt: string) => Promise<void>;
+  send: (prompt: string, options?: { selection?: StudioSelection | null }) => Promise<void>;
+  goTo: (index: number) => void;
+  tool: StudioTool;
+  setTool: (tool: StudioTool) => void;
+  /** Increments whenever something asks the composer to take focus. */
+  focusKey: number;
+  focusComposer: () => void;
   stop: () => void;
   selection: StudioSelection | null;
   setSelection: (selection: StudioSelection | null) => void;
@@ -121,6 +128,33 @@ function combineStyleText(base: string, next: string): string {
 /* ----------------------------- cursor choreography ---------------------------- */
 
 const PAGE_ROOT = "[data-design-select-root]";
+
+const STYLE_KEYS = ["color", "background-color", "font-family", "font-size", "font-weight", "line-height", "padding", "margin", "border", "border-radius", "display", "gap"];
+
+/** Nearest element worth targeting: one with a design hook, inside the page (not Studio UI). */
+export function pickableElement(target: EventTarget | null): Element | null {
+  if (!(target instanceof Element)) return null;
+  if (target.closest("[data-studio-ui], [data-design-select-ui], .fw-welcome")) return null;
+  const root = target.closest(PAGE_ROOT);
+  if (!root) return null;
+  const hooked = target.closest("[data-design-id]");
+  return hooked && root.contains(hooked) ? hooked : null;
+}
+
+export function selectionFromElement(el: Element): StudioSelection {
+  const styles: Record<string, string> = {};
+  const computed = window.getComputedStyle(el);
+  for (const key of STYLE_KEYS) styles[key] = computed.getPropertyValue(key);
+  const id = el.getAttribute("data-design-id") ?? el.tagName.toLowerCase();
+  return {
+    id,
+    label: friendlyLabel(el),
+    tag: el.tagName.toLowerCase(),
+    text: (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 140) || undefined,
+    styles,
+    selector: el.hasAttribute("data-design-id") ? `[data-design-id="${id.replace(/"/g, '\\"')}"]` : id,
+  };
+}
 
 export function friendlyLabel(el: Element): string {
   const id = el.getAttribute("data-design-id");
@@ -180,6 +214,8 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [selection, setSelection] = useState<StudioSelection | null>(null);
   const [publishState, setPublishState] = useState<PublishState>({ status: "idle" });
+  const [tool, setTool] = useState<StudioTool>("select");
+  const [focusKey, setFocusKey] = useState(0);
   const [cursor, setCursor] = useState<AiCursorState>({
     visible: false,
     x: 0,
@@ -190,6 +226,10 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   });
 
   const abortRef = useRef<AbortController | null>(null);
+  const selectedRef = useRef<StudioSelection | null>(null);
+  useEffect(() => {
+    selectedRef.current = selection;
+  }, [selection]);
   const queueRef = useRef<string[]>([]);
   const firstRuleRef = useRef(false);
   const wanderRef = useRef(0);
@@ -305,9 +345,10 @@ export function StudioProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(() => setViewState((v) => (v === "closed" ? "open" : "closed")), []);
 
   const send = useCallback(
-    async (raw: string) => {
+    async (raw: string, options?: { selection?: StudioSelection | null }) => {
       const prompt = raw.trim();
       if (!prompt || running) return;
+      const selection = options && options.selection !== undefined ? options.selection : selectedRef.current;
       if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
 
       const base = current;
@@ -401,10 +442,21 @@ export function StudioProvider({ children }: { children: ReactNode }) {
         setPlan(null);
       }
     },
-    [current, index, messages, running, selection, hideCursorSoon],
+    [current, index, messages, running, hideCursorSoon],
   );
 
   const stop = useCallback(() => abortRef.current?.abort(), []);
+  const goTo = useCallback(
+    (i: number) => {
+      if (running) return;
+      setIndex(Math.max(0, Math.min(versions.length - 1, i)));
+    },
+    [running, versions.length],
+  );
+  const focusComposer = useCallback(() => {
+    setViewState("open");
+    setFocusKey((k) => k + 1);
+  }, []);
 
   const undo = useCallback(() => setIndex((i) => Math.max(0, i - 1)), []);
   const redo = useCallback(() => setIndex((i) => Math.min(versions.length - 1, i + 1)), [versions.length]);
@@ -454,13 +506,18 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       plan,
       send,
       stop,
+      goTo,
+      tool,
+      setTool,
+      focusKey,
+      focusComposer,
       selection,
       setSelection,
       publish,
       publishState,
       hasDraft: current.css.trim().length > 0,
     }),
-    [view, setView, toggle, versions, index, current, running, undo, redo, reset, messages, plan, send, stop, selection, publish, publishState],
+    [view, setView, toggle, versions, index, current, running, undo, redo, reset, messages, plan, send, stop, goTo, tool, focusKey, focusComposer, selection, publish, publishState],
   );
 
   return (

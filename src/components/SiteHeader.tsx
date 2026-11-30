@@ -113,6 +113,7 @@ export function SiteHeader() {
       data-design-select-ui
     >
       <Link href="/" className="site-header-wordmark">
+        <span className="fx-logo" aria-hidden="true" />
         popped.dev
       </Link>
 
@@ -156,26 +157,30 @@ export function SiteHeader() {
             Agent working…
           </span>
         ) : (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={switchOn}
-          aria-label="Design mode"
-          className={
-            switchOn
-              ? `site-header-design-switch site-header-design-switch--on${isBooting ? " site-header-design-switch--loading" : ""}`
-              : "site-header-design-switch"
-          }
-          onClick={handleSwitch}
-        >
-          <span className="site-header-design-switch-icon">
+        <div className="fx-mode" role="group" aria-label="Mode">
+          <button
+            type="button"
+            className="fx-mode-opt"
+            aria-pressed={!switchOn}
+            onClick={() => {
+              if (switchOn) handleSwitch();
+            }}
+          >
+            View
+          </button>
+          <button
+            type="button"
+            className={`fx-mode-opt${isBooting ? " fx-mode-opt--loading" : ""}`}
+            aria-pressed={switchOn}
+            aria-label="Design mode"
+            onClick={() => {
+              if (!switchOn) handleSwitch();
+            }}
+          >
             <DesignCursorIcon />
-          </span>
-          <span className="site-header-design-switch-label">{isDesignMode ? "Build" : "Design"}</span>
-          <span className="site-header-design-switch-track" aria-hidden="true">
-            <span className="site-header-design-switch-thumb" />
-          </span>
-        </button>
+            {isDesignMode ? "Build" : "Design"}
+          </button>
+        </div>
         )}
       </div>
     </header>

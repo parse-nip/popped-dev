@@ -17,7 +17,7 @@ import { LockedResume } from "@/components/locked/LockedResume";
 import { DesignEmbedListener } from "@/components/design/DesignEmbedListener";
 import { useDesignWorkspace } from "@/components/design/DesignWorkspaceProvider";
 import { StudioProvider } from "@/components/studio/StudioProvider";
-import { StudioPanel } from "@/components/studio/StudioPanel";
+import { StudioChrome } from "@/components/studio/StudioPanel";
 import { StudioPicker } from "@/components/studio/StudioPicker";
 
 function HomeContent() {
@@ -47,7 +47,7 @@ function HomeContent() {
       <DesignSelectLayer />
       <ContributionAttributionLayer />
       <StudioPicker />
-      <StudioPanel />
+      <StudioChrome />
     </>
   );
 }

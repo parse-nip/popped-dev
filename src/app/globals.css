@@ -1787,6 +1787,7 @@
 
   #locked-resume > section > h2 {
     grid-column: 1;
+    align-self: start;
     padding-top: 0.2rem;
     font-size: 13px;
     font-weight: 500;

@@ -16,7 +16,8 @@ export type AiCursorState = {
 };
 
 export const AI_CURSOR_NAME = "popped AI";
-export const AI_CURSOR_COLOR = "#1570EF";
+/** "Pink Panther" from the Figma Cursors community pack — distinct from the blue user selection. */
+export const AI_CURSOR_COLOR = "#DD2590";
 
 /** Arrow from the Figma Cursors community pack (stroke0 path), drawn with a white keyline. */
 function Arrow({ color }: { color: string }) {
@@ -67,6 +68,9 @@ export function AiCursor({ state, color = AI_CURSOR_COLOR }: { state: AiCursorSt
           <i className="ai-cursor-handle ai-cursor-handle--tr" />
           <i className="ai-cursor-handle ai-cursor-handle--bl" />
           <i className="ai-cursor-handle ai-cursor-handle--br" />
+          <span className="ai-cursor-frame-size">
+            {Math.round(state.frame.width - 8)} × {Math.round(state.frame.height - 8)}
+          </span>
         </div>
       ) : null}
       <div

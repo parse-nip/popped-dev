@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useDesignMode } from "@/components/design/DesignModeContext";
+import { useStudio } from "@/components/studio/StudioProvider";
 import { hasAttribution, resolveContributorName } from "@/lib/contributions";
 
 type TooltipState = {
@@ -49,7 +50,10 @@ function useIsClient() {
 
 export function ContributionAttributionLayer() {
   const mounted = useIsClient();
-  const { isDesignMode } = useDesignMode();
+  const { isDesignMode: isBuildMode } = useDesignMode();
+  const { view: studioView } = useStudio();
+  // Attribution hover is for visitors browsing; hide it while editing (Build or Studio).
+  const isDesignMode = isBuildMode || studioView !== "closed";
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   const clearTooltip = useCallback(() => {
