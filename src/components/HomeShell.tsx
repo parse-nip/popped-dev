@@ -16,6 +16,9 @@ import { WelcomeIntro } from "@/components/community/WelcomeIntro";
 import { LockedResume } from "@/components/locked/LockedResume";
 import { DesignEmbedListener } from "@/components/design/DesignEmbedListener";
 import { useDesignWorkspace } from "@/components/design/DesignWorkspaceProvider";
+import { StudioProvider } from "@/components/studio/StudioProvider";
+import { StudioPanel } from "@/components/studio/StudioPanel";
+import { StudioPicker } from "@/components/studio/StudioPicker";
 
 function HomeContent() {
   const { showLivePreview } = useDesignWorkspace();
@@ -43,6 +46,8 @@ function HomeContent() {
       <YourChangesTab />
       <DesignSelectLayer />
       <ContributionAttributionLayer />
+      <StudioPicker />
+      <StudioPanel />
     </>
   );
 }
@@ -52,7 +57,9 @@ export function HomeShell() {
     <DesignModeProvider>
       <DesignWorkspaceProvider>
         <DesignChangesProvider>
-          <HomeContent />
+          <StudioProvider>
+            <HomeContent />
+          </StudioProvider>
         </DesignChangesProvider>
       </DesignWorkspaceProvider>
     </DesignModeProvider>

@@ -62,6 +62,7 @@ import { validateContributorName } from "../../../shared/contributor-name-valida
 import { runAgentEdit, type AgentEditInput } from "./agent-edit";
 import { fetchProjectFiles } from "./project-files";
 import { publishWorkspaceChanges } from "./workspace-publish";
+import { handleStudioEdit, handleStudioPublish } from "./studio";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -1548,6 +1549,9 @@ app.post("/api/publish", async (c) => {
     return jsonError(message, 502);
   }
 });
+
+app.post("/api/studio/edit", (c) => handleStudioEdit(c));
+app.post("/api/studio/publish", (c) => handleStudioPublish(c));
 
 app.get("/api/health", (c) => c.json({ ok: true }));
 

@@ -12,6 +12,8 @@ export type OpenRouterChatOptions = {
   model?: string;
   maxTokens?: number;
   temperature?: number;
+  /** Defaults to "none". Some models (e.g. Claude Sonnet 5.5) require reasoning. */
+  reasoningEffort?: "none" | "minimal" | "low" | "medium" | "high";
 };
 
 export type OpenRouterChatResult = {
@@ -166,7 +168,7 @@ export async function openRouterChatStream(
         max_tokens: options.maxTokens ?? 4096,
         temperature: options.temperature ?? 0.2,
         stream: true,
-        reasoning: { effort: "none" },
+        reasoning: { effort: options.reasoningEffort ?? "none" },
         plugins: [{ id: "response-healing" }],
       }),
     });
@@ -252,7 +254,7 @@ export async function openRouterChat(
         max_tokens: options.maxTokens ?? 4096,
         temperature: options.temperature ?? 0.2,
         stream: false,
-        reasoning: { effort: "none" },
+        reasoning: { effort: options.reasoningEffort ?? "none" },
         plugins: [{ id: "response-healing" }],
       }),
     });

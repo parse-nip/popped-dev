@@ -51,6 +51,8 @@ export type Env = {
   OPENROUTER_API_KEY?: string;
   /** OpenRouter model slug, e.g. openai/gpt-4o-mini */
   OPENROUTER_MODEL?: string;
+  /** OpenRouter model for Studio (live CSS) edits. Default: anthropic/claude-sonnet-5.5 */
+  STUDIO_MODEL?: string;
   PAGES_PROJECT_NAME: string;
   GITHUB_REPO_URL: string;
   GITHUB_DEFAULT_BRANCH?: string;

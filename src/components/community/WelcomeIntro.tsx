@@ -2,10 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ATTRIBUTION_KEY } from "@shared/contributor-name-validation";
-import { contributorNameErrorMessage, validateContributorName, writeContributorName } from "@/lib/contributor-name";
 import { Input } from "@/components/ui/input";
 import { DesignSwitchPreview } from "@/components/community/DesignSwitchPreview";
+import { useStudio } from "@/components/studio/StudioProvider";
 
 export const WELCOME_DISMISSED_KEY = "popped.dev:welcome-dismissed";
 
@@ -14,7 +13,7 @@ const STEPS = [
     id: "hello",
     eyebrow: "Welcome",
     title: "A portfolio you can redesign",
-    body: "Visitors reshape the look. Career facts stay protected.",
+    body: "Describe a look and watch the AI restyle this page live. Career facts stay protected; when you like it, publish it with your name on it.",
     variant: "hello" as const,
   },
   {
@@ -54,11 +53,6 @@ const STEPS = [
 function readWelcomeDismissed(): boolean {
   if (typeof window === "undefined") return false;
   return localStorage.getItem(WELCOME_DISMISSED_KEY) === "true";
-}
-
-function readStoredName(): string {
-  if (typeof window === "undefined") return "";
-  return localStorage.getItem(ATTRIBUTION_KEY) ?? "";
 }
 
 type WelcomeStepVariant = (typeof STEPS)[number]["variant"];
@@ -267,56 +261,35 @@ function useIsClient() {
 
 function WelcomeIntroDialog() {
   const [open, setOpen] = useState(() => !readWelcomeDismissed());
-  const [stepIndex, setStepIndex] = useState(0);
-  const [name, setName] = useState(readStoredName);
-  const [nameError, setNameError] = useState<string | null>(null);
-
-  const step = STEPS[stepIndex];
-  const isFirstStep = stepIndex === 0;
-  const isLastStep = stepIndex === STEPS.length - 1;
+  const studio = useStudio();
+  const step = STEPS[0];
 
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismissWelcome();
+    };
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   function dismissWelcome() {
-    localStorage.setItem(WELCOME_DISMISSED_KEY, "true");
+    try {
+      localStorage.setItem(WELCOME_DISMISSED_KEY, "true");
+    } catch {
+      // private mode — the intro just shows again next time
+    }
     setOpen(false);
   }
 
-  function handleContinue() {
-    const result = writeContributorName(name);
-    if (!result.ok) {
-      setNameError(contributorNameErrorMessage(result.error));
-      return;
-    }
-
-    setNameError(null);
+  function startDesigning() {
     dismissWelcome();
-  }
-
-  function handleNext() {
-    if (isLastStep) {
-      const validation = validateContributorName(name);
-      if (!validation.ok) {
-        setNameError(contributorNameErrorMessage(validation.error));
-        return;
-      }
-
-      handleContinue();
-      return;
-    }
-    setNameError(null);
-    setStepIndex((current) => Math.min(current + 1, STEPS.length - 1));
-  }
-
-  function handleBack() {
-    setStepIndex((current) => Math.max(current - 1, 0));
+    studio.setView("open");
   }
 
   if (!open) {
@@ -341,63 +314,31 @@ function WelcomeIntroDialog() {
         </button>
 
         <div className="welcome-steps">
-          <div className="welcome-steps-progress" aria-hidden="true">
-            {STEPS.map((item, index) => (
-              <span
-                key={item.id}
-                className={
-                  index === stepIndex
-                    ? "welcome-steps-dot welcome-steps-dot--active"
-                    : index < stepIndex
-                      ? "welcome-steps-dot welcome-steps-dot--complete"
-                      : "welcome-steps-dot"
-                }
-              />
-            ))}
-          </div>
-
           <div className="welcome-step-frame">
             <div className="welcome-step-copy">
               <p className="welcome-steps-eyebrow">{step.eyebrow}</p>
               <h2 className="welcome-steps-title">{step.title}</h2>
-              {"body" in step && step.body ? (
-                <p className="welcome-steps-body">{step.body}</p>
-              ) : null}
+              <p className="welcome-steps-body">{step.body}</p>
             </div>
-
-            <StepVisual
-              variant={step.variant}
-              name={name}
-              onNameChange={(value) => {
-                setName(value);
-                setNameError(null);
-              }}
-              nameError={nameError}
-            />
+            <StepVisual variant={step.variant} name="" onNameChange={() => {}} />
           </div>
         </div>
 
         <footer className="welcome-start-footer">
           <div className="welcome-start-footer-left">
-            {!isFirstStep ? (
-              <button type="button" className="welcome-start-action welcome-start-action--skip" onClick={handleBack}>
-                Back
-              </button>
-            ) : (
-              <span aria-hidden="true" />
-            )}
+            <span aria-hidden="true" />
           </div>
-
           <div className="welcome-start-footer-right">
             <button type="button" className="welcome-start-action welcome-start-action--skip" onClick={dismissWelcome}>
-              Skip
+              Look around
             </button>
             <button
               type="button"
               className="welcome-start-action welcome-start-action--continue"
-              onClick={handleNext}
+              onClick={startDesigning}
+              autoFocus
             >
-              {isLastStep ? "Start designing" : "Next"}
+              Start designing
             </button>
           </div>
         </footer>

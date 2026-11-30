@@ -15,6 +15,9 @@ GITHUB_REPO_URL = "https://github.com/parse-nip/popped-dev"
 CORS_ORIGIN = "https://popped.dev"
 # Inactive design sessions + branches cleaned after this many ms (default: 1 hour).
 CLEANUP_TTL_MS = "3600000"
+# Studio (live CSS design mode) model — fast + strong design taste. Haiku is the cheap fallback:
+# STUDIO_MODEL = "anthropic/claude-haiku-5.5"
+STUDIO_MODEL = "anthropic/claude-sonnet-5.5"
 # Optional override — default is openrouter/free via shared/openrouter-config.ts
 # OPENROUTER_MODEL = "google/gemini-2.5-flash"
 

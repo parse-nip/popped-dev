@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ContributorNameControl } from "@/components/community/ContributorNameControl";
 import { useDesignChanges } from "@/components/design/DesignChangesProvider";
 import { useDesignMode } from "@/components/design/DesignModeContext";
 import { useDesignWorkspace } from "@/components/design/DesignWorkspaceProvider";
+import { useStudio } from "@/components/studio/StudioProvider";
 import { Button } from "@/components/ui/button";
 import { formatCooldownRemaining } from "@/lib/merge-cooldown";
 import { useMergeCooldown } from "@/lib/use-merge-cooldown";
@@ -30,6 +30,16 @@ function DesignCursorIcon() {
 
 export function SiteHeader() {
   const { isDesignMode, toggleDesignMode } = useDesignMode();
+  const studio = useStudio();
+  const switchOn = isDesignMode || studio.view !== "closed";
+  function handleSwitch() {
+    // Build mode (in-browser WebContainer) is the old "design" mode; the switch exits it.
+    if (isDesignMode) {
+      toggleDesignMode();
+      return;
+    }
+    studio.toggle();
+  }
   const { isAgentBusy } = useDesignChanges();
   const {
     isBooting,
@@ -125,7 +135,6 @@ export function SiteHeader() {
             {publishLabel}
           </Button>
         ) : null}
-        <ContributorNameControl />
         {designDisabled ? (
           <span
             className="site-header-design-locked"
@@ -150,19 +159,19 @@ export function SiteHeader() {
         <button
           type="button"
           role="switch"
-          aria-checked={isDesignMode}
+          aria-checked={switchOn}
           aria-label="Design mode"
           className={
-            isDesignMode
+            switchOn
               ? `site-header-design-switch site-header-design-switch--on${isBooting ? " site-header-design-switch--loading" : ""}`
               : "site-header-design-switch"
           }
-          onClick={toggleDesignMode}
+          onClick={handleSwitch}
         >
           <span className="site-header-design-switch-icon">
             <DesignCursorIcon />
           </span>
-          <span className="site-header-design-switch-label">Design</span>
+          <span className="site-header-design-switch-label">{isDesignMode ? "Build" : "Design"}</span>
           <span className="site-header-design-switch-track" aria-hidden="true">
             <span className="site-header-design-switch-thumb" />
           </span>
