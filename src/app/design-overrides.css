@@ -161,43 +161,9 @@ to {
 }
 /* popped.studio:end id=mx3o9320zvl7 */
 
-/* popped.studio:start id=mx3obgkhw0oo client=xkx94apk1t9mx3ob by=i broke it — can you push all the content down to the bottom and add a snake game to the banner to boost engagement · make it a real snake game · all the text is a */
+/* popped.studio:start id=mx3petwwxhg7 client=xkx94apk1t9mx3ob by=i broke it — make it spin non stop and add rainbow pin wheels in bnetween the in the trenches text · also the github link and stuff fly back to position, make it s */
 :root {
-  --popped-studio-mx3obgkhw0oo: 1;
-}
-
-@keyframes nitro-shift {
-0% {
-  background-position: 0% 50%;
-}
-
-50% {
-  background-position: 100% 50%;
-}
-
-100% {
-  background-position: 0% 50%;
-}
-}
-
-@keyframes nitro-float {
-0%, 100% {
-  transform: translateY(0);
-}
-
-50% {
-  transform: translateY(-4px);
-}
-}
-
-@keyframes nitro-glow {
-0%, 100% {
-  box-shadow: 0 0 0 1px rgba(88,101,242,.35), 0 0 18px rgba(88,101,242,.25);
-}
-
-50% {
-  box-shadow: 0 0 0 1px rgba(235,69,158,.5), 0 0 28px rgba(235,69,158,.3);
-}
+  --popped-studio-mx3petwwxhg7: 1;
 }
 
 @keyframes snake-path {
@@ -205,302 +171,790 @@ to {
   transform: translate(0, 0);
 }
 
-18% {
-  transform: translate(260px, 0);
+25% {
+  transform: translate(90px, 0);
 }
 
-18.01% {
-  transform: translate(260px, 0);
+50% {
+  transform: translate(90px, 30px);
 }
 
-36% {
-  transform: translate(260px, 84px);
-}
-
-54% {
-  transform: translate(60px, 84px);
-}
-
-72% {
-  transform: translate(60px, 168px);
-}
-
-90% {
-  transform: translate(420px, 168px);
+75% {
+  transform: translate(30px, 30px);
 }
 
 100% {
-  transform: translate(420px, 168px);
+  transform: translate(130px, 30px);
 }
 }
 
-@keyframes food-pulse {
+@keyframes blob-a {
 0%, 100% {
-  transform: scale(1);
+  border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
+  transform: rotate(0deg) scale(1);
+}
+
+25% {
+  border-radius: 90% 10% 70% 30% / 20% 80% 20% 80%;
+  transform: rotate(-4deg) scale(1.06) skew(4deg);
+}
+
+50% {
+  border-radius: 10% 90% 20% 80% / 85% 15% 85% 15%;
+  transform: rotate(5deg) scale(.94) skew(-5deg);
+}
+
+75% {
+  border-radius: 70% 30% 90% 10% / 40% 60% 30% 70%;
+  transform: rotate(-3deg) scale(1.04);
+}
+}
+
+@keyframes blob-b {
+0%, 100% {
+  border-radius: 55% 45% 40% 60% / 60% 45% 55% 40%;
+  transform: rotate(0deg);
+}
+
+20% {
+  border-radius: 95% 5% 60% 40% / 30% 70% 30% 70%;
+  transform: rotate(6deg) scale(1.08);
+}
+
+40% {
+  border-radius: 15% 85% 85% 15% / 70% 20% 80% 30%;
+  transform: rotate(-7deg) scale(.92);
+}
+
+60% {
+  border-radius: 80% 20% 10% 90% / 15% 85% 15% 85%;
+  transform: rotate(4deg) scale(1.05) skew(6deg);
+}
+
+80% {
+  border-radius: 30% 70% 70% 30% / 90% 10% 90% 10%;
+  transform: rotate(-5deg) scale(.96);
+}
+}
+
+@keyframes blob-c {
+0%, 100% {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  transform: translateY(0) rotate(0deg);
+}
+
+33% {
+  border-radius: 90% 10% 25% 75% / 75% 25% 75% 25%;
+  transform: translateY(-6px) rotate(-8deg) scale(1.1);
+}
+
+66% {
+  border-radius: 10% 90% 80% 20% / 20% 80% 20% 80%;
+  transform: translateY(5px) rotate(8deg) scale(.9);
+}
+}
+
+@keyframes blob-d {
+0%, 100% {
+  border-radius: 48% 52% 30% 70% / 55% 35% 65% 45%;
+  transform: rotate(0deg);
+}
+
+20% {
+  border-radius: 100% 0% 60% 40% / 40% 60% 40% 60%;
+  transform: rotate(5deg) scale(1.07);
+}
+
+40% {
+  border-radius: 5% 95% 50% 50% / 90% 10% 90% 10%;
+  transform: rotate(-6deg) scale(.93);
+}
+
+60% {
+  border-radius: 75% 25% 5% 95% / 25% 75% 25% 75%;
+  transform: rotate(7deg) skew(-5deg);
+}
+
+80% {
+  border-radius: 25% 75% 95% 5% / 60% 40% 80% 20%;
+  transform: rotate(-4deg) scale(1.05);
+}
+}
+
+@keyframes spin {
+to {
+  transform: rotate(360deg);
+}
+}
+
+@keyframes twinkle {
+0%, 100% {
+  transform: scale(.3) rotate(0deg);
+  opacity: 0;
+}
+
+50% {
+  transform: scale(1.3) rotate(90deg);
+  opacity: 1;
+}
+}
+
+@keyframes clouds-far {
+from {
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+to {
+  background-position: 1400px 0, 900px 0, 1100px 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+}
+
+@keyframes clouds-near {
+from {
+  transform: translateX(-10%);
+}
+
+to {
+  transform: translateX(10%);
+}
+}
+
+@keyframes sky-glitter {
+0%, 100% {
+  opacity: .25;
+}
+
+50% {
+  opacity: 1;
+}
+}
+
+@keyframes sky-glitter-b {
+0%, 100% {
   opacity: 1;
 }
 
 50% {
-  transform: scale(1.5);
-  opacity: .7;
+  opacity: .2;
 }
 }
 
-body {
-  background: radial-gradient(900px 500px at 10% -10%, rgba(88,101,242,.35), transparent 60%),
-    radial-gradient(800px 500px at 100% 10%, rgba(235,69,158,.25), transparent 60%),
-    radial-gradient(700px 600px at 50% 110%, rgba(87,242,135,.12), transparent 60%),
-    #0b0c14 !important;
-  background-attachment: fixed !important;
-  color: #d7d9ef !important;
-  font-size: 14px !important;
+@keyframes sign-spin {
+from {
+  transform: rotate(0deg) scale(1);
 }
 
-.site-header {
-  background: rgba(14,15,27,.7) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 13px;
+50% {
+  transform: rotate(180deg) scale(1.35);
 }
 
-.site-header-design-switch, .site-header-design-locked {
-  background: rgba(255,255,255,.05) !important;
-  color: #c9cdf5 !important;
-  border-color: rgba(255,255,255,.12) !important;
+to {
+  transform: rotate(360deg) scale(1);
+}
 }
 
-#locked-resume {
-  font-family: 'Space Grotesk', system-ui, sans-serif !important;
-  color: #b9bddb !important;
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-  min-height: calc(100vh - 70px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+@keyframes rainbow-text {
+to {
+  background-position: 300% 0;
+}
 }
 
-#locked-resume h1, #locked-resume h2, #locked-resume h3 {
+@keyframes sign-glow {
+0%, 100% {
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ff00aa) hue-rotate(0deg);
+}
+
+50% {
+  filter: drop-shadow(0 0 16px #fff) drop-shadow(0 0 34px #00e5ff) hue-rotate(180deg);
+}
+}
+
+@keyframes links-spin {
+to {
+  transform: rotate(360deg);
+}
+}
+
+@keyframes pinwheel-spin {
+to {
+  transform: rotate(360deg);
+}
+}
+
+@keyframes fly-0 {
+to {
+  transform: translate(-900px, -700px) rotate(-1080deg) scale(.4);
+  opacity: .9;
+}
+}
+
+@keyframes fly-1 {
+to {
+  transform: translate(900px, 700px) rotate(1080deg) scale(.4);
+}
+}
+
+@keyframes fly-2 {
+to {
+  transform: translate(-800px, 800px) rotate(-900deg) scale(.4);
+}
+}
+
+@keyframes fly-3 {
+to {
+  transform: translate(900px, -800px) rotate(900deg) scale(.4);
+}
+}
+
+html body ::selection, html body #locked-resume ::selection, html body .site-header ::selection {
+  background: #000 !important;
   color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
 
-#locked-resume h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
-  line-height: 1.05 !important;
-}
-
-#locked-resume h3 {
-  font-size: 15px !important;
-}
-
-#locked-resume > header {
+html body {
+  background-color: #ff4fb8 !important;
+  background-image: radial-gradient(ellipse 260px 80px at 30% 30%, rgba(255,255,255,.95), transparent 70%),
+    radial-gradient(ellipse 340px 100px at 60% 55%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(ellipse 220px 70px at 85% 20%, rgba(255,235,250,.95), transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 110%, rgba(255,209,238,.6), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,147,214,.6), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120'%3E%3Cg font-family='Impact,Arial Black,sans-serif' font-weight='900' font-size='56' fill='%23ffffff' fill-opacity='.6'%3E%3Ctext x='10' y='54' textLength='500' lengthAdjust='spacingAndGlyphs'%3EIN THE TRENCHES%3C/text%3E%3Ctext x='-250' y='114' textLength='500' lengthAdjust='spacingAndGlyphs'%3EIN THE TRENCHES%3C/text%3E%3Ctext x='270' y='114' textLength='500' lengthAdjust='spacingAndGlyphs'%3EIN THE TRENCHES%3C/text%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120'%3E%3Cg%3E%3Cg transform='translate(260 60)'%3E%3Cpath d='M0 0L0-28A28 28 0 0 1 24-14Z' fill='%23ff0040'/%3E%3Cpath d='M0 0L24-14A28 28 0 0 1 24 14Z' fill='%23ff9500'/%3E%3Cpath d='M0 0L24 14A28 28 0 0 1 0 28Z' fill='%23ffee00'/%3E%3Cpath d='M0 0L0 28A28 28 0 0 1-24 14Z' fill='%2300ff40'/%3E%3Cpath d='M0 0L-24 14A28 28 0 0 1-24-14Z' fill='%2300e5ff'/%3E%3Cpath d='M0 0L-24-14A28 28 0 0 1 0-28Z' fill='%23c800ff'/%3E%3C/g%3E%3Cg transform='translate(0 60)'%3E%3Cpath d='M0 0L0-28A28 28 0 0 1 24-14Z' fill='%23ff0040'/%3E%3Cpath d='M0 0L24-14A28 28 0 0 1 24 14Z' fill='%23ff9500'/%3E%3Cpath d='M0 0L24 14A28 28 0 0 1 0 28Z' fill='%23ffee00'/%3E%3Cpath d='M0 0L0 28A28 28 0 0 1-24 14Z' fill='%2300ff40'/%3E%3Cpath d='M0 0L-24 14A28 28 0 0 1-24-14Z' fill='%2300e5ff'/%3E%3Cpath d='M0 0L-24-14A28 28 0 0 1 0-28Z' fill='%23c800ff'/%3E%3C/g%3E%3Cg transform='translate(520 60)'%3E%3Cpath d='M0 0L0-28A28 28 0 0 1 24-14Z' fill='%23ff0040'/%3E%3Cpath d='M0 0L24-14A28 28 0 0 1 24 14Z' fill='%23ff9500'/%3E%3Cpath d='M0 0L24 14A28 28 0 0 1 0 28Z' fill='%23ffee00'/%3E%3Cpath d='M0 0L0 28A28 28 0 0 1-24 14Z' fill='%2300ff40'/%3E%3Cpath d='M0 0L-24 14A28 28 0 0 1-24-14Z' fill='%2300e5ff'/%3E%3Cpath d='M0 0L-24-14A28 28 0 0 1 0-28Z' fill='%23c800ff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #ff2fa5 0%, #ff6ec4 50%, #ffa8dc 100%) !important;
+  background-size: 1400px 420px, 1100px 520px, 900px 360px, 100% 100%, 100% 100%, 520px 120px, 520px 120px, 100% 100%;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat, no-repeat, repeat, repeat, no-repeat;
+  background-attachment: fixed;
+  animation: clouds-far 90s linear infinite;
+  color: #ff00aa !important;
+  font-size: 12px !important;
   position: relative;
-  min-height: 56vh;
-  align-content: end;
-  margin-bottom: 2rem;
-  padding: 2rem !important;
-  border: 2px solid rgba(87,242,135,.45);
-  border-radius: 18px;
-  background: linear-gradient(rgba(87,242,135,.07) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(87,242,135,.07) 1px, transparent 1px) 0 0 / 28px 28px,
-    radial-gradient(circle at 50% 30%, rgba(88,101,242,.12), transparent 70%),
-    rgba(8,10,18,.88);
-  box-shadow: inset 0 0 40px rgba(87,242,135,.08), 0 0 30px rgba(87,242,135,.12);
-  overflow: hidden;
 }
 
-#locked-resume > header::before {
+html body::before {
+  content: "";
+  position: fixed;
+  inset: -10% -20%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 300px 90px at 15% 80%, rgba(255,255,255,.8), transparent 70%),
+    radial-gradient(ellipse 420px 110px at 70% 85%, rgba(255,255,255,.85), transparent 70%),
+    radial-gradient(ellipse 260px 80px at 45% 12%, rgba(255,255,255,.7), transparent 70%),
+    radial-gradient(ellipse 360px 100px at 92% 60%, rgba(255,240,250,.75), transparent 70%);
+  filter: blur(6px);
+  animation: clouds-near 40s ease-in-out infinite alternate;
+}
+
+html body::after {
+  content: "✦";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  font-size: 0;
+  background-image: radial-gradient(circle, #fff 0 2px, transparent 3px),
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff6b0 0 2.5px, transparent 4px),
+    radial-gradient(circle, #fff 0 1px, transparent 2px);
+  background-size: 130px 110px, 90px 150px, 210px 170px, 60px 70px;
+  background-position: 10px 20px, 50px 70px, 100px 40px, 20px 30px;
+  animation: sky-glitter 2.2s ease-in-out infinite;
+}
+
+html body .site-header {
+  position: relative;
+  background: #00ff40 !important;
+  color: #00ff40 !important;
+  border-bottom: 3px solid #ff2a00;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px !important;
+  padding: 6px 16px !important;
+  z-index: 50;
+}
+
+html body .site-header * {
+  color: #00ff40 !important;
+  -webkit-text-fill-color: #00ff40 !important;
+  background-color: #00ff40 !important;
+  border-color: #ff2a00 !important;
+}
+
+html body .site-header::after {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 0;
+  background: repeating-linear-gradient(-45deg, #00ff40 0 14px, #00cc33 14px 28px);
+  opacity: 0;
+}
+
+html body .site-header::before {
   content: "";
   position: absolute;
-  left: 28px;
-  top: 28px;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: #57f287;
-  box-shadow: -28px 0 0 #3fcf72, -56px 0 0 #36b863, -84px 0 0 #2d9f55, -112px 0 0 #247f44, 0 0 18px #57f287;
-  animation: snake-path 10s steps(18, end) infinite;
+  inset: 0;
   pointer-events: none;
+  background: repeating-linear-gradient(-45deg, rgba(0,0,0,.12) 0 10px, transparent 10px 20px);
+  animation: sky-glitter-b .4s steps(2) infinite;
 }
 
-#locked-resume > header::after {
-  content: "";
-  position: absolute;
-  left: 336px;
-  top: 112px;
-  width: 20px;
-  height: 20px;
-  margin: 4px;
-  border-radius: 50%;
-  background: #eb459e;
-  box-shadow: 0 0 16px #eb459e, 0 0 32px rgba(235,69,158,.5);
-  animation: food-pulse 1.2s ease-in-out infinite;
-  pointer-events: none;
+html body section#locked-resume {
+  display: block !important;
+  position: relative;
+  z-index: 2;
+  width: 280px !important;
+  max-width: 280px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  padding: 12px 0 20px !important;
+  background: transparent !important;
+  color: #ff00aa !important;
 }
 
-#locked-resume [data-design-id="hero.title"] {
-  background: linear-gradient(90deg, #5865f2, #eb459e, #57f287, #5865f2);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-  animation: nitro-shift 8s ease-in-out infinite;
+html body #locked-resume h1 {
+  font-size: 20px !important;
+  line-height: 1.1 !important;
   font-weight: 700 !important;
   position: relative;
   z-index: 1;
 }
 
-#locked-resume > header > p {
-  font-size: 15px !important;
+html body #locked-resume h1[data-design-id="hero.title"] {
+  display: block !important;
+  position: fixed !important;
+  top: 90px;
+  left: 50%;
+  margin-left: -220px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  width: max-content;
+  max-width: none;
+  pointer-events: none;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 120px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.04em !important;
+  padding: 10px 24px;
+  z-index: 40;
+  background: linear-gradient(90deg, #ff0040, #ff9500, #ffee00, #00ff40, #00e5ff, #3a47ff, #c800ff, #ff0040, #ff9500, #ffee00, #00ff40) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 3px #fff;
+  animation: sign-spin 3s ease-in-out infinite, rainbow-text 1.2s linear infinite, sign-glow 1s ease-in-out infinite;
 }
 
-#locked-resume [data-design-id="hero.tagline"] {
-  color: #cfd3ff !important;
-  position: relative;
-  z-index: 1;
-}
-
-#locked-resume [data-design-id="hero.links"] {
-  position: relative;
-  z-index: 1;
-}
-
-#locked-resume .locked-resume-links a {
-  color: #8ea1ff !important;
-  font-family: 'JetBrains Mono', monospace;
+html body #locked-resume h3 {
   font-size: 12px !important;
+}
+
+html body #locked-resume > header[data-design-id="hero.header"] {
+  position: relative;
+  display: grid !important;
+  min-height: 110px !important;
+  align-content: end;
+  gap: 4px !important;
+  margin: 0 0 10px !important;
+  padding: 16px 20px !important;
+  border: 3px solid #00e5ff !important;
+  border-radius: 40% 60% 55% 45% / 50% 40% 60% 50% !important;
+  background: #ffee00 !important;
+  overflow: visible !important;
+  animation: blob-a 1.6s ease-in-out infinite;
+}
+
+html body #locked-resume > header[data-design-id="hero.header"], html body #locked-resume > header[data-design-id="hero.header"] * {
+  color: #ffee00 !important;
+  -webkit-text-fill-color: #ffee00 !important;
+}
+
+html body #locked-resume > header[data-design-id="hero.header"] h1[data-design-id="hero.title"] {
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+html body #locked-resume > header::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
+  -webkit-mask: radial-gradient(circle, transparent 46%, #000 48%);
+  mask: radial-gradient(circle, transparent 46%, #000 48%);
+  animation: spin .35s linear infinite;
+  pointer-events: none;
+}
+
+html body #locked-resume > header::after {
+  content: "✦";
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  font-size: 26px;
+  color: #7a00ff !important;
+  -webkit-text-fill-color: #7a00ff !important;
+  animation: twinkle .6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+html body #locked-resume > header > p {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  position: relative;
+  z-index: 1;
+}
+
+html body #locked-resume > header > p[data-design-id="hero.links"] {
+  transform-origin: 50% 50%;
+  animation: links-spin 2s linear infinite;
+}
+
+html body #locked-resume .locked-resume-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px !important;
   text-decoration: none !important;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(88,101,242,.12);
-  border: 1px solid rgba(88,101,242,.3);
-  margin-right: 4px;
-  transition: all .2s;
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #7a00ff !important;
+  color: #7a00ff !important;
+  -webkit-text-fill-color: #7a00ff !important;
+  border: 1px solid #00e5ff;
+  margin: 0 3px 3px 0;
+  position: relative;
+  z-index: 5;
 }
 
-#locked-resume .locked-resume-links a:hover {
-  color: #fff !important;
-  background: rgba(88,101,242,.4);
-  box-shadow: 0 0 16px rgba(88,101,242,.6);
+html body #locked-resume .locked-resume-links a:hover, html body #locked-resume .locked-resume-links a:focus-visible {
+  animation: fly-3 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
 }
 
-#locked-resume > section {
-  border: 1px solid rgba(255,255,255,.08) !important;
-  background: linear-gradient(160deg, rgba(30,32,56,.7), rgba(16,17,30,.7));
-  border-radius: 18px;
-  padding: 1.5rem !important;
-  margin-bottom: 1.25rem;
-  backdrop-filter: blur(8px);
-  transition: transform .25s, border-color .25s;
+html body #locked-resume [data-design-id="hero.link.0"]:hover {
+  animation: fly-0 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
 }
 
-#locked-resume > section:hover {
-  border-color: rgba(88,101,242,.5) !important;
-  transform: translateY(-2px);
+html body #locked-resume [data-design-id="hero.link.1"]:hover {
+  animation: fly-1 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
 }
 
-#locked-resume > section > h2 {
+html body #locked-resume [data-design-id="hero.link.2"]:hover {
+  animation: fly-2 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+html body #locked-resume #contact a, html body #locked-resume #projects h3 a {
+  display: inline-block;
+}
+
+html body #locked-resume #contact a:hover, html body #locked-resume #projects h3 a:hover {
+  animation: fly-3 1.2s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+html body #locked-resume > section {
+  position: relative;
+  border: 3px solid #ffee00 !important;
+  background: #00b3ff !important;
+  color: #00b3ff !important;
+  border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
+  padding: 18px 22px !important;
+  margin-bottom: 10px;
+  gap: 4px !important;
+  animation: blob-a 1.4s ease-in-out infinite;
+}
+
+html body #locked-resume > section * {
+  color: #00b3ff !important;
+  -webkit-text-fill-color: #00b3ff !important;
+}
+
+html body #locked-resume > section:nth-of-type(2n) {
+  background: #ff6a00 !important;
+  border-color: #00ff40 !important;
+  animation: blob-b 1.1s ease-in-out infinite;
+}
+
+html body #locked-resume > section:nth-of-type(2n) * {
+  color: #ff6a00 !important;
+  -webkit-text-fill-color: #ff6a00 !important;
+}
+
+html body #locked-resume > section:nth-of-type(3n) {
+  background: #8a00ff !important;
+  border-color: #ff2a00 !important;
+  animation: blob-c .9s ease-in-out infinite;
+}
+
+html body #locked-resume > section:nth-of-type(3n) * {
+  color: #8a00ff !important;
+  -webkit-text-fill-color: #8a00ff !important;
+}
+
+html body #locked-resume > section:nth-of-type(5n) {
+  background: #c6ff00 !important;
+  border-color: #ff00aa !important;
+  animation: blob-d 1.3s ease-in-out infinite;
+}
+
+html body #locked-resume > section:nth-of-type(5n) * {
+  color: #c6ff00 !important;
+  -webkit-text-fill-color: #c6ff00 !important;
+}
+
+html body #locked-resume > section > h2 {
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: .14em !important;
-  font-size: 11px !important;
-  color: #8ea1ff !important;
+  letter-spacing: .12em !important;
+  font-size: 10px !important;
 }
 
-#locked-resume > section > h2::before {
+html body #locked-resume > section > h2::before {
   content: "//";
-  margin-right: .6em;
-  color: #eb459e;
+  margin-right: .5em;
 }
 
-#locked-resume #experience li, #locked-resume #projects li, #locked-resume #education li {
-  background: rgba(255,255,255,.035);
-  border: 1px solid rgba(255,255,255,.07);
-  border-radius: 12px;
-  padding: .9rem 1.05rem;
-  transition: transform .2s, border-color .2s, background .2s;
+html body #locked-resume > section::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  border-top-color: #000;
+  animation: spin .4s linear infinite;
+  pointer-events: none;
 }
 
-#locked-resume #experience li:hover, #locked-resume #projects li:hover, #locked-resume #education li:hover {
-  transform: translateY(-3px);
-  background: rgba(88,101,242,.1);
-  border-color: rgba(88,101,242,.6);
-  animation: nitro-glow 3s ease-in-out infinite;
+html body #locked-resume > section::after {
+  content: "✦";
+  position: absolute;
+  bottom: 6px;
+  left: 14px;
+  font-size: 24px;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  animation: twinkle .7s ease-in-out infinite;
+  pointer-events: none;
 }
 
-#locked-resume li time {
+html body #locked-resume > section:nth-of-type(2n)::before {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
+  -webkit-mask: radial-gradient(circle, transparent 42%, #000 45%);
+  mask: radial-gradient(circle, transparent 42%, #000 45%);
+  animation-duration: .5s;
+  animation-direction: reverse;
+}
+
+html body #locked-resume > section:nth-of-type(2n)::after {
+  content: "✧";
+  animation-delay: .3s;
+}
+
+html body #locked-resume > section:nth-of-type(3n)::after {
+  content: "*";
+  animation-delay: .5s;
+}
+
+html body #locked-resume ul {
+  gap: 8px !important;
+}
+
+html body #locked-resume p, html body #locked-resume li {
+  font-size: 12px !important;
+}
+
+html body #locked-resume #experience li, html body #locked-resume #projects li, html body #locked-resume #education li {
+  position: relative;
+  background: #ff2a00 !important;
+  border: 2px solid #c6ff00;
+  border-radius: 45% 55% 50% 50% / 40% 45% 55% 60%;
+  padding: 11px 16px;
+  gap: 2px;
+  animation: blob-b .8s ease-in-out infinite;
+}
+
+html body #locked-resume #experience li *, html body #locked-resume #projects li *, html body #locked-resume #education li *, html body #locked-resume #experience li, html body #locked-resume #projects li, html body #locked-resume #education li {
+  color: #ff2a00 !important;
+  -webkit-text-fill-color: #ff2a00 !important;
+}
+
+html body #locked-resume #experience li::before, html body #locked-resume #projects li::before, html body #locked-resume #education li::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px dotted #ffee00;
+  animation: spin .3s linear infinite;
+  pointer-events: none;
+}
+
+html body #locked-resume #experience li::after, html body #locked-resume #projects li::after, html body #locked-resume #education li::after {
+  content: "✦";
+  position: absolute;
+  bottom: 2px;
+  right: 14px;
+  font-size: 18px;
+  color: #ffee00 !important;
+  -webkit-text-fill-color: #ffee00 !important;
+  animation: twinkle .5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+html body #locked-resume #experience li:nth-child(2n), html body #locked-resume #projects li:nth-child(2n) {
+  background: #00ffd0 !important;
+  animation: blob-c .7s ease-in-out infinite;
+}
+
+html body #locked-resume #experience li:nth-child(2n), html body #locked-resume #experience li:nth-child(2n) *, html body #locked-resume #projects li:nth-child(2n), html body #locked-resume #projects li:nth-child(2n) * {
+  color: #00ffd0 !important;
+  -webkit-text-fill-color: #00ffd0 !important;
+}
+
+html body #locked-resume #experience li:nth-child(2n)::before, html body #locked-resume #projects li:nth-child(2n)::before {
+  border: 0;
+  width: 26px;
+  height: 26px;
+  background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
+  -webkit-mask: radial-gradient(circle, transparent 40%, #000 44%);
+  mask: radial-gradient(circle, transparent 40%, #000 44%);
+}
+
+html body #locked-resume #experience li:nth-child(2n)::after, html body #locked-resume #projects li:nth-child(2n)::after {
+  color: #ff00aa !important;
+  -webkit-text-fill-color: #ff00aa !important;
+  animation-delay: .25s;
+}
+
+html body #locked-resume #experience li:nth-child(3n), html body #locked-resume #projects li:nth-child(3n) {
+  animation: blob-d .9s ease-in-out infinite;
+}
+
+html body #locked-resume li time {
   font-family: 'JetBrains Mono', monospace;
-  color: #7f86b8 !important;
-  font-size: 11px !important;
+  font-size: 10px !important;
 }
 
-#locked-resume #projects h3 a {
-  color: #fff;
-}
-
-#locked-resume #projects h3 a:hover {
-  color: #eb9fd0;
-}
-
-#locked-resume #skills ul {
+html body #locked-resume #skills ul {
   display: flex !important;
   flex-wrap: wrap;
-  gap: .5rem !important;
+  gap: 6px !important;
 }
 
-#locked-resume #skills li {
+html body #locked-resume #skills li {
+  position: relative;
   display: inline-block;
-  padding: .3rem .7rem;
-  border-radius: 999px;
-  font-size: 12px;
-  background: linear-gradient(135deg, rgba(88,101,242,.25), rgba(235,69,158,.18));
-  border: 1px solid rgba(255,255,255,.12);
-  transition: transform .2s, box-shadow .2s;
+  padding: 4px 11px;
+  font-size: 11px !important;
+  background: #ff00aa !important;
+  color: #ff00aa !important;
+  -webkit-text-fill-color: #ff00aa !important;
+  border: 1px solid #ffee00;
+  animation: blob-c .6s ease-in-out infinite;
 }
 
-#locked-resume #skills li:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(88,101,242,.4);
+html body #locked-resume #skills li::after {
+  content: "✦";
+  position: absolute;
+  top: -10px;
+  right: -4px;
+  font-size: 18px;
+  color: #ffee00 !important;
+  -webkit-text-fill-color: #ffee00 !important;
+  animation: twinkle .6s ease-in-out infinite;
+  pointer-events: none;
 }
 
-#locked-resume #achievements li::before {
-  background: linear-gradient(135deg, #5865f2, #eb459e) !important;
-  box-shadow: 0 0 8px #5865f2;
+html body #locked-resume #skills li::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red);
+  -webkit-mask: radial-gradient(circle, transparent 38%, #000 42%);
+  mask: radial-gradient(circle, transparent 38%, #000 42%);
+  animation: spin .3s linear infinite;
+  pointer-events: none;
 }
 
-#locked-resume #contact li {
+html body #locked-resume #skills li:nth-child(2n) {
+  animation: blob-d .7s ease-in-out infinite;
+}
+
+html body #locked-resume #skills li:nth-child(2n)::after {
+  animation-delay: .3s;
+}
+
+html body #locked-resume #skills li:nth-child(3n)::after {
+  animation-delay: .5s;
+}
+
+html body #locked-resume #achievements li {
+  padding-left: 1.9rem !important;
+}
+
+html body #locked-resume #achievements li::before {
+  width: 16px !important;
+  height: 16px !important;
+  top: 0.2em !important;
+  background: conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red) !important;
+  border: 0 !important;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 36%, #000 40%);
+  mask: radial-gradient(circle, transparent 36%, #000 40%);
+  animation: spin .3s linear infinite;
+}
+
+html body #locked-resume #achievements li:nth-child(2n)::before {
+  background: transparent !important;
+  border: 3px solid #ff2a00 !important;
+  border-top-color: #fff !important;
+  -webkit-mask: none;
+  mask: none;
+}
+
+html body #locked-resume #contact li {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-#locked-resume > section:nth-of-type(odd) h2 {
-  animation: nitro-float 5s ease-in-out infinite;
-}
+  font-size: 11px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-#locked-resume *, #locked-resume > header::before, #locked-resume > header::after {
+html body, html body::before, html body::after, html body #locked-resume *, html body #locked-resume *::before, html body #locked-resume *::after {
   animation: none !important;
 }
 }
 
 @media (max-width: 720px) {
-#locked-resume > section {
-  padding: 1.1rem !important;
-  border-radius: 14px;
+html body section#locked-resume {
+  width: 92vw !important;
+  max-width: 320px !important;
 }
 
-#locked-resume > header {
-  min-height: 40vh;
-  padding: 1.25rem !important;
-}
-
-#locked-resume > header::before {
-  animation-name: none;
+html body #locked-resume h1[data-design-id="hero.title"] {
+  font-size: 64px !important;
+  top: 70px;
+  left: 50%;
+  margin-left: -120px !important;
 }
 }
-/* popped.studio:end id=mx3obgkhw0oo */
+/* popped.studio:end id=mx3petwwxhg7 */
