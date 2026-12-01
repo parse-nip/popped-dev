@@ -57,20 +57,13 @@ export function LockedResume() {
         </p>
       </section>
 
-      <section id="experience" data-design-id="experience.section">
-        <h2 data-design-id="experience.heading">Experience</h2>
+      <section id="goals" data-design-id="goals.section">
+        <h2 data-design-id="goals.heading">Career goals</h2>
         <ul>
-          {data.experience.map((item) => (
-            <li
-              key={item.id}
-              data-design-id={`experience.card.${item.id}`}
-              data-fact-id={item.id}
-            >
-              <h3>{item.title}</h3>
-              <p>
-                <time dateTime={item.period.start}>{item.period.label}</time>
-              </p>
-              <p>{item.description}</p>
+          {data.goals.map((item) => (
+            <li key={item.id} data-design-id={`goals.item.${item.id}`} data-fact-id={item.id}>
+              <h3>{item.horizon}</h3>
+              <p>{item.goal}</p>
             </li>
           ))}
         </ul>
@@ -92,6 +85,81 @@ export function LockedResume() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="experience" data-design-id="experience.section">
+        <h2 data-design-id="experience.heading">Experience</h2>
+        <ul>
+          {data.experience.map((item) => (
+            <li
+              key={item.id}
+              data-design-id={`experience.card.${item.id}`}
+              data-fact-id={item.id}
+            >
+              <h3>{item.title}</h3>
+              <p>
+                <time dateTime={item.period.start}>{item.period.label}</time>
+              </p>
+              <p>{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="strengths" data-design-id="strengths.section">
+        <h2 data-design-id="strengths.heading">Strengths</h2>
+        <ul>
+          {data.strengths.map((item) => (
+            <li key={item.id} data-design-id={`strengths.item.${item.id}`} data-fact-id={item.id}>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="growth" data-design-id="growth.section">
+        <h2 data-design-id="growth.heading">Weaknesses &amp; my plan</h2>
+        <ul>
+          {data.growth.map((item) => (
+            <li key={item.id} data-design-id={`growth.item.${item.id}`} data-fact-id={item.id}>
+              <h3>{item.weakness}</h3>
+              <p className="locked-resume-plan">
+                <span className="locked-resume-plan-label">Plan</span> {item.plan}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="extracurriculars" data-design-id="extracurriculars.section">
+        <h2 data-design-id="extracurriculars.heading">Extracurriculars</h2>
+        <ul>
+          {data.extracurriculars.map((item) => (
+            <li
+              key={item.id}
+              data-design-id={`extracurriculars.item.${item.id}`}
+              data-fact-id={item.id}
+            >
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="school-work" data-design-id="schoolwork.section">
+        <h2 data-design-id="schoolwork.heading">School work</h2>
+        <div className="locked-resume-planned" data-fact-id="school-work">
+          <p>{data.schoolWork.intro}</p>
+          <ul>
+            {data.schoolWork.considering.map((item, i) => (
+              <li key={i} data-design-id={`schoolwork.item.${i}`}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="projects" data-design-id="projects.section">
@@ -129,6 +197,18 @@ export function LockedResume() {
           {data.achievements.map((achievement, i) => (
             <li key={i} data-design-id={`achievements.item.${i}`} data-fact-id={`achievement-${i}`}>
               {achievement}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="portfolio-plan" data-design-id="plan.section">
+        <h2 data-design-id="plan.heading">Still to add</h2>
+        <ul>
+          {data.portfolioPlan.map((item) => (
+            <li key={item.id} data-design-id={`plan.item.${item.id}`} data-fact-id={item.id}>
+              <h3>{item.category}</h3>
+              <p>{item.considering.join(" · ")}</p>
             </li>
           ))}
         </ul>

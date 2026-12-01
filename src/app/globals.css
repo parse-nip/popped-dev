@@ -1871,6 +1871,52 @@
     background: var(--color-border-strong, #d8d8d5);
   }
 
+  #locked-resume .locked-resume-plan-label {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    margin-right: 6px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--color-accent-green, #edf8f1);
+    color: var(--color-accent-green-text, #247a45);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  #locked-resume .locked-resume-planned {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 1.375rem;
+    border: 1px dashed var(--color-border-strong, #d8d8d5);
+    border-radius: 16px;
+    background: var(--color-surface-soft, #f6f6f5);
+  }
+
+  #locked-resume .locked-resume-planned ul,
+  #locked-resume #skills ul,
+  #locked-resume #achievements ul,
+  #locked-resume #contact ul {
+    gap: 0.6rem;
+  }
+
+  #locked-resume .locked-resume-planned li {
+    position: relative;
+    display: block;
+    padding-left: 1.1rem;
+  }
+
+  #locked-resume .locked-resume-planned li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-text-muted, #8a8a8a);
+  }
+
   #locked-resume #projects h3 a {
     text-decoration: none;
   }

@@ -3,50 +3,96 @@
     "name": "parse-nip",
     "tagline": "Co-Founder & Product Engineer · building tools, data systems, and experiments on the web.",
     "links": [
-      { "label": "github.com/parse-nip", "href": "https://github.com/parse-nip" },
-      { "label": "agentfirst.software", "href": "https://agentfirst.software" },
-      { "label": "popped.dev", "href": "https://popped.dev" }
+      {
+        "label": "github.com/parse-nip",
+        "href": "https://github.com/parse-nip"
+      },
+      {
+        "label": "agentfirst.software",
+        "href": "https://agentfirst.software"
+      },
+      {
+        "label": "popped.dev",
+        "href": "https://popped.dev"
+      }
     ]
   },
   "about": "I ship full-stack and systems projects across TypeScript, Rust, Python, and more. I care about developer experience, pragmatic tooling, and projects that are fun to build and useful in practice. This site is a community-built portfolio — the facts below stay fixed; style them however you like.",
+  "goals": [
+    {
+      "id": "goal-school",
+      "horizon": "This school year",
+      "goal": "Build a strong foundation in Exercise Science and fill every section of this portfolio with real class work."
+    },
+    {
+      "id": "goal-near",
+      "horizon": "Next 1–2 years",
+      "goal": "Get hands-on experience in fitness and health settings while keeping my tech skills sharp."
+    },
+    {
+      "id": "goal-career",
+      "horizon": "Career",
+      "goal": "Work where exercise science and technology meet — using software and data to help people train, recover, and stay healthy."
+    }
+  ],
   "experience": [
     {
       "id": "exp-edtech",
       "title": "Co-Founder & Product Engineer",
-      "period": { "start": "2025-11", "end": null, "label": "Nov 2025 — present" },
+      "period": {
+        "start": "2025-11",
+        "end": null,
+        "label": "Nov 2025 — present"
+      },
       "description": "Architected and deployed a full-stack AI-powered coding education platform using Next.js, TypeScript, and FastAPI, currently live in active school classrooms. Led user research and product strategy with educators. Designed the agentic lesson pipeline — AI that adapts to each student's pace without teacher intervention."
     },
     {
       "id": "exp-fintech-intern",
       "title": "Software Developer Intern",
-      "period": { "start": "2025-11", "end": "2026-05", "label": "Nov 2025 — May 2026" },
+      "period": {
+        "start": "2025-11",
+        "end": "2026-05",
+        "label": "Nov 2025 — May 2026"
+      },
       "description": "Engineered production-ready financial calculators in Python. Wrote comprehensive unit tests with FastAPI."
     },
     {
       "id": "exp-agentfirst",
       "title": "Co-Founder & Product Engineer — AgentFirst",
-      "period": { "start": "2025-11", "end": "2026-02", "label": "Nov 2025 — Feb 2026" },
+      "period": {
+        "start": "2025-11",
+        "end": "2026-02",
+        "label": "Nov 2025 — Feb 2026"
+      },
       "description": "Developing an open-source SDK enabling autonomous AI agents to execute transactions utilizing stablecoin payment rails. Designed the full developer-facing API surface and payment integration end-to-end."
     },
     {
       "id": "exp-community",
       "title": "Discord Automation Lead & Moderator",
-      "period": { "start": "2025-03", "end": "2025-09", "label": "Mar 2025 — Sep 2025" },
+      "period": {
+        "start": "2025-03",
+        "end": "2025-09",
+        "label": "Mar 2025 — Sep 2025"
+      },
       "description": "Scaled community operations as the first moderator for a server that grew to ~50,000 members. Built and shipped multiple AI-powered Discord bots replacing manual engagement workflows."
     },
     {
       "id": "exp-oss",
       "title": "Open Source Contributor",
-      "period": { "start": "2025", "end": null, "label": "2025 — present" },
+      "period": {
+        "start": "2025",
+        "end": null,
+        "label": "2025 — present"
+      },
       "description": "Contributed to projects including OpenScreen (screen recording tooling) and other community repositories."
     }
   ],
   "education": [
     {
-      "id": "edu-cs",
-      "title": "Computer Science",
+      "id": "edu-exsci",
+      "title": "Exercise Science",
       "details": [
-        "Coursework includes systems and programming labs.",
+        "Current major — switched from Computer Science.",
         "Ongoing."
       ]
     }
@@ -83,6 +129,16 @@
       "description": "This site — community-built developer portfolio at popped.dev."
     }
   ],
+  "schoolWork": {
+    "intro": "Samples of Exercise Science class work I'm proud of. This section is being built — here is what I'm considering adding.",
+    "considering": [
+      "Lab reports (e.g. fitness testing, heart rate, or body composition labs)",
+      "A training program I designed, with goals and progression",
+      "A research paper or article summary on an exercise science topic",
+      "A PowerPoint / Google Slides presentation (e.g. anatomy or a muscle group)",
+      "A video demonstrating exercise technique or a fitness assessment"
+    ]
+  },
   "skills": [
     "Languages: TypeScript, JavaScript, Rust, Python, GDScript, Crystal",
     "Frontend: React, Next.js, HTML/CSS",
@@ -91,6 +147,62 @@
     "Infra & deploy: Cloudflare Pages, Docker",
     "Tools: Git, GitHub, Cursor AI agents"
   ],
+  "strengths": [
+    {
+      "id": "str-ship",
+      "title": "Finishing what I start",
+      "detail": "I take ideas all the way to something people use — the education platform I co-founded is live in active school classrooms."
+    },
+    {
+      "id": "str-learn",
+      "title": "Self-directed learning",
+      "detail": "34+ public repositories since 2023, mostly learned by building. I bring the same habit to learning a new field."
+    },
+    {
+      "id": "str-lead",
+      "title": "Community leadership",
+      "detail": "First moderator for a Discord server that grew to ~50,000 members."
+    },
+    {
+      "id": "str-users",
+      "title": "Listening to people",
+      "detail": "Led user research with educators and turned what I heard into decisions."
+    }
+  ],
+  "growth": [
+    {
+      "id": "grow-focus",
+      "weakness": "I take on too many projects at once.",
+      "plan": "Limit myself to two active projects per term and review priorities every week."
+    },
+    {
+      "id": "grow-docs",
+      "weakness": "My writing lags behind my hands-on work.",
+      "plan": "Write a short reflection for every lab and project before I call it done."
+    },
+    {
+      "id": "grow-present",
+      "weakness": "I'm less practiced at presenting my work out loud.",
+      "plan": "Present at least one project to a class or club each semester and ask for feedback."
+    }
+  ],
+  "extracurriculars": [
+    {
+      "id": "ec-discord",
+      "title": "Discord Automation Lead & Moderator",
+      "detail": "Moderated and automated a community that grew to ~50,000 members (Mar 2025 — Sep 2025)."
+    },
+    {
+      "id": "ec-startups",
+      "title": "Student startups",
+      "detail": "Co-founded an AI coding education platform and AgentFirst, an open-source SDK for AI agent payments."
+    },
+    {
+      "id": "ec-oss",
+      "title": "Open source & side projects",
+      "detail": "Contributing to projects such as OpenScreen; game development in Godot 4; web experiments like trains.popped.dev."
+    }
+  ],
   "achievements": [
     "34+ public repositories on GitHub since 2023",
     "buffet-clearers-overengineered — 8 stars; end-to-end Telegram analytics pipeline with visualization and ML models",
@@ -98,9 +210,62 @@
     "Built and deployed multiple popped.dev subdomains (trains.popped.dev, popped.dev)",
     "Active open-source contributor across TypeScript, Rust, and Python codebases"
   ],
+  "portfolioPlan": [
+    {
+      "id": "plan-resume",
+      "category": "Resume",
+      "considering": [
+        "A downloadable PDF version of this page",
+        "References available on request"
+      ]
+    },
+    {
+      "id": "plan-certs",
+      "category": "Certifications",
+      "considering": [
+        "CPR / First Aid / AED",
+        "Personal trainer certification (e.g. NASM, ACE, or NSCA) when eligible"
+      ]
+    },
+    {
+      "id": "plan-service",
+      "category": "Volunteering & experience",
+      "considering": [
+        "Volunteer or observation hours (gym, physical therapy clinic, athletic training room)",
+        "Coaching or helping with sports teams"
+      ]
+    },
+    {
+      "id": "plan-recs",
+      "category": "Recommendations",
+      "considering": [
+        "Letters or quotes from teachers, coaches, and mentors"
+      ]
+    },
+    {
+      "id": "plan-reflect",
+      "category": "Reflections",
+      "considering": [
+        "Why I switched from Computer Science to Exercise Science",
+        "How my goals change over time"
+      ]
+    }
+  ],
   "contact": [
-    { "label": "GitHub", "value": "@parse-nip", "href": "https://github.com/parse-nip" },
-    { "label": "AgentFirst", "value": "agentfirst.software", "href": "https://agentfirst.software" },
-    { "label": "Website", "value": "popped.dev", "href": "https://popped.dev" }
+    {
+      "label": "GitHub",
+      "value": "@parse-nip",
+      "href": "https://github.com/parse-nip"
+    },
+    {
+      "label": "AgentFirst",
+      "value": "agentfirst.software",
+      "href": "https://agentfirst.software"
+    },
+    {
+      "label": "Website",
+      "value": "popped.dev",
+      "href": "https://popped.dev"
+    }
   ]
 }
