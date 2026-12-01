@@ -99,7 +99,7 @@ export function buildPublishFileUpdates(
   return [...updates.entries()].map(([path, content]) => ({ path, content }));
 }
 
-async function createMultiFileCommit(
+export async function createMultiFileCommit(
   env: Env,
   files: FileUpdate[],
   message: string,

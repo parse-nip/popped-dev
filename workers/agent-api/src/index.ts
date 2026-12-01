@@ -63,6 +63,8 @@ import { runAgentEdit, type AgentEditInput } from "./agent-edit";
 import { fetchProjectFiles } from "./project-files";
 import { publishWorkspaceChanges } from "./workspace-publish";
 import { handleStudioEdit, handleStudioPublish } from "./studio";
+import { WEEKLY_RESET_CRON } from "../../../shared/weekly-reset";
+import { runWeeklyReset } from "./weekly-reset";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -1557,7 +1559,16 @@ app.get("/api/health", (c) => c.json({ ok: true }));
 
 export default {
   fetch: app.fetch,
-  scheduled: (_event: ScheduledEvent, env: Env, ctx: ExecutionContext) => {
+  scheduled: (event: ScheduledEvent, env: Env, ctx: ExecutionContext) => {
+    if (event.cron === WEEKLY_RESET_CRON) {
+      ctx.waitUntil(
+        runWeeklyReset(env).then(
+          (result) => console.log("weekly-reset", JSON.stringify(result)),
+          (error) => console.error("weekly-reset failed", error),
+        ),
+      );
+      return;
+    }
     ctx.waitUntil(
       runCleanup(env).then((stats) => {
         console.log("cleanup", JSON.stringify(stats));

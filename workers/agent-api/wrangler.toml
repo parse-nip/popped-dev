@@ -22,7 +22,9 @@ STUDIO_MODEL = "anthropic/claude-sonnet-5.5"
 # OPENROUTER_MODEL = "google/gemini-2.5-flash"
 
 [triggers]
-crons = ["0 * * * *"]
+# Hourly: stale design branch cleanup. Mondays 00:00 UTC: weekly design reset
+# (must match WEEKLY_RESET_CRON in shared/weekly-reset.ts).
+crons = ["0 * * * *", "0 0 * * 1"]
 
 [[routes]]
 pattern = "popped.dev/api/*"

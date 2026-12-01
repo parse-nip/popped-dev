@@ -6,6 +6,7 @@ import { useDesignMode } from "@/components/design/DesignModeContext";
 import { useDesignWorkspace } from "@/components/design/DesignWorkspaceProvider";
 import { useStudio } from "@/components/studio/StudioProvider";
 import { Button } from "@/components/ui/button";
+import { WeeklyResetTimer } from "@/components/community/WeeklyResetTimer";
 import { formatCooldownRemaining } from "@/lib/merge-cooldown";
 import { useMergeCooldown } from "@/lib/use-merge-cooldown";
 import { isDraftPreviewEmbed } from "@/lib/draft-preview";
@@ -118,6 +119,7 @@ export function SiteHeader() {
       </Link>
 
       <div className="site-header-actions">
+        <WeeklyResetTimer />
         {showHeaderPublish ? (
           <Button
             type="button"
