@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "parse-nip",
-    "tagline": "Co-Founder & Product Engineer · building tools, data systems, and experiments on the web.",
+    "tagline": "Exercise Science student. Co-founder of an AI coding platform used in real school classrooms.",
     "links": [
       {
         "label": "github.com/parse-nip",
@@ -17,22 +17,27 @@
       }
     ]
   },
-  "about": "I ship full-stack and systems projects across TypeScript, Rust, Python, and more. I care about developer experience, pragmatic tooling, and projects that are fun to build and useful in practice. This site is a community-built portfolio — the facts below stay fixed; style them however you like.",
-  "goals": [
+  "about": "I study Exercise Science and build software on the side. Since 2023 I've shipped 34+ public projects, co-founded two startups, and helped run an online community of ~50,000 people.",
+  "highlights": [
     {
-      "id": "goal-school",
-      "horizon": "This school year",
-      "goal": "Build a strong foundation in Exercise Science and fill every section of this portfolio with real class work."
+      "id": "hl-classrooms",
+      "value": "Live",
+      "label": "in school classrooms"
     },
     {
-      "id": "goal-near",
-      "horizon": "Next 1–2 years",
-      "goal": "Get hands-on experience in fitness and health settings while keeping my tech skills sharp."
+      "id": "hl-community",
+      "value": "~50k",
+      "label": "community members moderated"
     },
     {
-      "id": "goal-career",
-      "horizon": "Career",
-      "goal": "Work where exercise science and technology meet — using software and data to help people train, recover, and stay healthy."
+      "id": "hl-vectors",
+      "value": "1B+",
+      "label": "vectors searched in <100ms"
+    },
+    {
+      "id": "hl-repos",
+      "value": "34+",
+      "label": "public GitHub projects"
     }
   ],
   "experience": [
@@ -58,7 +63,7 @@
     },
     {
       "id": "exp-agentfirst",
-      "title": "Co-Founder & Product Engineer — AgentFirst",
+      "title": "Co-Founder & Product Engineer, AgentFirst",
       "period": {
         "start": "2025-11",
         "end": "2026-02",
@@ -82,8 +87,7 @@
       "id": "edu-exsci",
       "title": "Exercise Science",
       "details": [
-        "Current major — switched from Computer Science.",
-        "Ongoing."
+        "Current major. Switched from Computer Science."
       ]
     }
   ],
@@ -97,7 +101,7 @@
       "id": "proj-popped-dev",
       "name": "popped.dev (2026)",
       "href": "https://github.com/parse-nip/popped-dev",
-      "description": "This site — a community-built homepage. Like Wikipedia, every visitor can help redesign it using AI."
+      "description": "This site. Like Wikipedia for a homepage: any visitor can redesign it with AI."
     },
     {
       "id": "proj-yieldforgood",
@@ -107,19 +111,9 @@
     {
       "id": "proj-greetlypro",
       "name": "GreetlyPro (2025)",
-      "description": "AI receptionist for hair salons — answers calls, checks the calendar, and books appointments on its own."
+      "description": "AI receptionist for hair salons. Answers calls, checks the calendar, and books appointments on its own."
     }
   ],
-  "schoolWork": {
-    "intro": "Samples of Exercise Science class work I'm proud of. This section is being built — here is what I'm considering adding.",
-    "considering": [
-      "Lab reports (e.g. fitness testing, heart rate, or body composition labs)",
-      "A training program I designed, with goals and progression",
-      "A research paper or article summary on an exercise science topic",
-      "A PowerPoint / Google Slides presentation (e.g. anatomy or a muscle group)",
-      "A video demonstrating exercise technique or a fitness assessment"
-    ]
-  },
   "skills": [
     "Languages: Python, TypeScript",
     "Frontend: React, Next.js, HTML/CSS",
@@ -131,109 +125,74 @@
   "strengths": [
     {
       "id": "str-ship",
-      "title": "Shipping real products to real users",
-      "detail": "I take ideas all the way to something people use — the education platform I co-founded is live in active school classrooms."
-    },
-    {
-      "id": "str-own",
-      "title": "Owning work from idea to finish",
-      "detail": "Comfortable taking a project from the first idea through to a finished, working result."
+      "title": "I finish things",
+      "detail": "My education platform went from idea to real classrooms in under a year."
     },
     {
       "id": "str-learn",
-      "title": "Self-directed learning",
-      "detail": "34+ public projects, mostly learned by building. I bring the same habit to learning a new field."
+      "title": "I teach myself",
+      "detail": "Python, TypeScript, React, and FastAPI, all learned by building projects."
+    },
+    {
+      "id": "str-lead",
+      "title": "I can run a community",
+      "detail": "First moderator of a Discord that grew to ~50,000 members."
     },
     {
       "id": "str-users",
-      "title": "Listening to people",
-      "detail": "Led research with educators and turned what I heard into decisions."
+      "title": "I listen to users",
+      "detail": "Interviewed teachers and changed the product based on what they said."
     }
   ],
   "growth": [
     {
       "id": "grow-focus",
       "weakness": "I take on too many projects at once.",
-      "plan": "Limit myself to two active projects per term and review priorities every week."
+      "plan": "Max two active projects per term. Weekly check on priorities."
     },
     {
       "id": "grow-docs",
-      "weakness": "My writing lags behind my hands-on work.",
-      "plan": "Write a short reflection for every lab and project before I call it done."
+      "weakness": "I write less than I build.",
+      "plan": "A short write-up for every lab and project when it's done."
     },
     {
       "id": "grow-present",
-      "weakness": "I'm less practiced at presenting my work out loud.",
-      "plan": "Present at least one project to a class or club each semester and ask for feedback."
+      "weakness": "I don't present out loud much.",
+      "plan": "Present one project per semester to a class or club."
     }
   ],
   "extracurriculars": [
     {
       "id": "ec-tech-exec",
-      "title": "Tech Executive — student computing society",
-      "detail": "Part of the student body for my university's computing school (2025 — present)."
+      "title": "Tech Executive, student computing society",
+      "detail": "2025 to present."
     },
     {
       "id": "ec-discord",
       "title": "Discord Automation Lead & Moderator",
-      "detail": "Moderated and automated a community that grew to ~50,000 members (Mar 2025 — Sep 2025)."
+      "detail": "Mar 2025 to Sep 2025. Built AI bots that replaced manual moderation."
     },
     {
       "id": "ec-startups",
       "title": "Student startups",
-      "detail": "Co-founded an AI coding education platform and AgentFirst, an open-source SDK for AI agent payments."
-    },
-    {
-      "id": "ec-side",
-      "title": "Side projects",
-      "detail": "Building AI and web projects in my free time — see Projects below."
+      "detail": "Co-founded an AI coding education platform and AgentFirst (AI agent payments SDK)."
     }
   ],
-  "achievements": [
-    "Co-founded an education platform now live in active school classrooms",
-    "Built a semantic search engine that queries 1B+ vectors in under 100ms",
-    "First moderator of a community that grew to ~50,000 members",
-    "34+ public repositories on GitHub"
-  ],
-  "portfolioPlan": [
+  "goals": [
     {
-      "id": "plan-resume",
-      "category": "Resume",
-      "considering": [
-        "A downloadable PDF version of this page",
-        "References available on request"
-      ]
+      "id": "goal-school",
+      "horizon": "This year",
+      "goal": "Pass my Exercise Science core classes and earn CPR / First Aid certification."
     },
     {
-      "id": "plan-certs",
-      "category": "Certifications",
-      "considering": [
-        "CPR / First Aid / AED",
-        "Personal trainer certification (e.g. NASM, ACE, or NSCA) when eligible"
-      ]
+      "id": "goal-near",
+      "horizon": "Next 2 years",
+      "goal": "Get hands-on hours in a gym, clinic, or athletic training setting."
     },
     {
-      "id": "plan-service",
-      "category": "Volunteering & experience",
-      "considering": [
-        "Volunteer or observation hours (gym, physical therapy clinic, athletic training room)",
-        "Coaching or helping with sports teams"
-      ]
-    },
-    {
-      "id": "plan-recs",
-      "category": "Recommendations",
-      "considering": [
-        "Letters or quotes from teachers, coaches, and mentors"
-      ]
-    },
-    {
-      "id": "plan-reflect",
-      "category": "Reflections",
-      "considering": [
-        "Why I switched from Computer Science to Exercise Science",
-        "How my goals change over time"
-      ]
+      "id": "goal-career",
+      "horizon": "Career",
+      "goal": "Build fitness and health tools that combine exercise science with software."
     }
   ],
   "contact": [

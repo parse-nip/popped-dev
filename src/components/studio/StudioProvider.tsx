@@ -1,5 +1,6 @@
 "use client";
 
+import { nextWeeklyReset } from "@shared/weekly-reset";
 import {
   createContext,
   useCallback,
@@ -123,7 +124,8 @@ function studioClientId(): string {
 }
 
 const StudioContext = createContext<StudioContextValue | null>(null);
-const STORAGE_KEY = "popped.dev:studio:v1";
+// v2: drafts saved before the Dec 2026 reset are dropped.
+const STORAGE_KEY = "popped.dev:studio:v2";
 const EMPTY: StudioVersion = { css: "", at: 0 };
 
 type Stored = {
@@ -139,6 +141,13 @@ function loadStored(): Stored | null {
     if (!raw) return null;
     const data = JSON.parse(raw) as Stored;
     if (!Array.isArray(data.versions) || !data.versions.length) return null;
+    // Drafts from before the last weekly reset are stale — start fresh.
+    const lastReset = nextWeeklyReset().getTime() - 7 * 24 * 60 * 60 * 1000;
+    const newest = Math.max(...data.versions.map((v) => (typeof v?.at === "number" ? v.at : 0)));
+    if (newest < lastReset) {
+      localStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
     return {
       versions: data.versions.slice(-40),
       index: Math.min(Math.max(0, data.index), Math.min(data.versions.length, 40) - 1),

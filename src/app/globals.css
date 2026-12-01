@@ -1884,37 +1884,119 @@
     font-weight: 500;
   }
 
-  #locked-resume .locked-resume-planned {
+  #locked-resume .locked-resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  #locked-resume .locked-resume-highlights {
     display: grid;
-    gap: 1rem;
-    padding: 1.25rem 1.375rem;
-    border: 1px dashed var(--color-border-strong, #d8d8d5);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+
+  #locked-resume .locked-resume-highlight {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-border, #e8e8e6);
+    border-radius: 16px;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.035);
+  }
+
+  #locked-resume .locked-resume-highlight dt {
+    font-size: 26px;
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    color: var(--color-text-primary, #111);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #locked-resume .locked-resume-highlight dd {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-muted, #8a8a8a);
+  }
+
+  #locked-resume .locked-resume-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  #locked-resume .locked-resume-row time,
+  #locked-resume .locked-resume-meta {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--color-text-muted, #8a8a8a);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #locked-resume ul.locked-resume-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  #locked-resume .locked-resume-card {
+    align-content: start;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.04);
     border-radius: 16px;
     background: var(--color-surface-soft, #f6f6f5);
   }
 
-  #locked-resume .locked-resume-planned ul,
-  #locked-resume #skills ul,
-  #locked-resume #achievements ul,
+  #locked-resume .locked-resume-card h3 {
+    font-size: 15px;
+  }
+
+  #locked-resume .locked-resume-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #locked-resume ul.locked-resume-skills {
+    gap: 0.6rem;
+  }
+
+  #locked-resume .locked-resume-skills li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  #locked-resume .locked-resume-skill-group {
+    color: var(--color-text-primary, #111);
+    font-weight: 500;
+  }
+
   #locked-resume #contact ul {
     gap: 0.6rem;
   }
 
-  #locked-resume .locked-resume-planned li {
-    position: relative;
-    display: block;
-    padding-left: 1.1rem;
+  #locked-resume #contact li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
-  #locked-resume .locked-resume-planned li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1.5px solid var(--color-text-muted, #8a8a8a);
+  @media (max-width: 720px) {
+    #locked-resume .locked-resume-highlights,
+    #locked-resume ul.locked-resume-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    #locked-resume ul.locked-resume-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   #locked-resume #projects h3 a {
