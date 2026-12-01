@@ -44,7 +44,7 @@
         "end": null,
         "label": "Nov 2025 — present"
       },
-      "description": "Architected and deployed a full-stack AI-powered coding education platform using Next.js, TypeScript, and FastAPI, currently live in active school classrooms. Led user research and product strategy with educators. Designed the agentic lesson pipeline — AI that adapts to each student's pace without teacher intervention."
+      "description": "Built and shipped a full-stack AI-powered coding education platform (Next.js, TypeScript, FastAPI) now running live in active school classrooms. Drove product strategy through direct educator research, turning feedback into a lesson pipeline that adapts to each student. Led sales conversations with schools and coding centers and developed tiered pricing models."
     },
     {
       "id": "exp-fintech-intern",
@@ -54,7 +54,7 @@
         "end": "2026-05",
         "label": "Nov 2025 — May 2026"
       },
-      "description": "Engineered production-ready financial calculators in Python. Wrote comprehensive unit tests with FastAPI."
+      "description": "Engineered production-ready financial calculators in Python, backed by comprehensive FastAPI test coverage."
     },
     {
       "id": "exp-agentfirst",
@@ -64,7 +64,7 @@
         "end": "2026-02",
         "label": "Nov 2025 — Feb 2026"
       },
-      "description": "Developing an open-source SDK enabling autonomous AI agents to execute transactions utilizing stablecoin payment rails. Designed the full developer-facing API surface and payment integration end-to-end."
+      "description": "Developing an open-source SDK that lets autonomous AI agents make transactions using stablecoin payment rails. Designed the full developer-facing API and payment integration end to end."
     },
     {
       "id": "exp-community",
@@ -74,17 +74,7 @@
         "end": "2025-09",
         "label": "Mar 2025 — Sep 2025"
       },
-      "description": "Scaled community operations as the first moderator for a server that grew to ~50,000 members. Built and shipped multiple AI-powered Discord bots replacing manual engagement workflows."
-    },
-    {
-      "id": "exp-oss",
-      "title": "Open Source Contributor",
-      "period": {
-        "start": "2025",
-        "end": null,
-        "label": "2025 — present"
-      },
-      "description": "Contributed to projects including OpenScreen (screen recording tooling) and other community repositories."
+      "description": "First moderator on a server that scaled to ~50,000 members. Built and shipped AI-powered bots that replaced manual moderation and engagement workflows."
     }
   ],
   "education": [
@@ -99,34 +89,25 @@
   ],
   "projects": [
     {
-      "id": "proj-buffet-clearers",
-      "name": "buffet-clearers-overengineered",
-      "href": "https://github.com/parse-nip/buffet-clearers-overengineered",
-      "description": "Telegram chat analytics: features, matplotlib graphs, sklearn models."
-    },
-    {
-      "id": "proj-yc",
-      "name": "yc",
-      "href": "https://github.com/parse-nip/yc",
-      "description": "Data tooling and exploration around Y Combinator companies."
-    },
-    {
-      "id": "proj-glhf",
-      "name": "glhf-name-sales",
-      "href": "https://github.com/parse-nip/glhf-name-sales",
-      "description": "Commerce tooling for GLHF name sales."
-    },
-    {
-      "id": "proj-trains",
-      "name": "trains.popped.dev",
-      "href": "https://trains.popped.dev",
-      "description": "Fullscreen Japanese train ambience — Cloudflare Pages."
+      "id": "proj-noogle",
+      "name": "Noogle (2026)",
+      "description": "Custom semantic search engine querying 1B+ vectors in under 100ms, with a multi-modal pipeline (OpenAI CLIP) for text-to-image search."
     },
     {
       "id": "proj-popped-dev",
-      "name": "popped-dev",
+      "name": "popped.dev (2026)",
       "href": "https://github.com/parse-nip/popped-dev",
-      "description": "This site — community-built developer portfolio at popped.dev."
+      "description": "This site — a community-built homepage. Like Wikipedia, every visitor can help redesign it using AI."
+    },
+    {
+      "id": "proj-yieldforgood",
+      "name": "YieldForGood (2025)",
+      "description": "Lossless charity protocol: donors get their principal back, and the yield it earns funds the cause."
+    },
+    {
+      "id": "proj-greetlypro",
+      "name": "GreetlyPro (2025)",
+      "description": "AI receptionist for hair salons — answers calls, checks the calendar, and books appointments on its own."
     }
   ],
   "schoolWork": {
@@ -140,33 +121,33 @@
     ]
   },
   "skills": [
-    "Languages: TypeScript, JavaScript, Rust, Python, GDScript, Crystal",
+    "Languages: Python, TypeScript",
     "Frontend: React, Next.js, HTML/CSS",
-    "Backend & data: Node.js, FastAPI, vector search, ML/sklearn, REST APIs",
-    "Game dev: Godot 4",
-    "Infra & deploy: Cloudflare Pages, Docker",
-    "Tools: Git, GitHub, Cursor AI agents"
+    "Backend: FastAPI, Node.js",
+    "AI/ML: LLM pipelines, voice agents (Vapi), RAG",
+    "Data: Redis, PostgreSQL",
+    "Other: Web3"
   ],
   "strengths": [
     {
       "id": "str-ship",
-      "title": "Finishing what I start",
+      "title": "Shipping real products to real users",
       "detail": "I take ideas all the way to something people use — the education platform I co-founded is live in active school classrooms."
+    },
+    {
+      "id": "str-own",
+      "title": "Owning work from idea to finish",
+      "detail": "Comfortable taking a project from the first idea through to a finished, working result."
     },
     {
       "id": "str-learn",
       "title": "Self-directed learning",
-      "detail": "34+ public repositories since 2023, mostly learned by building. I bring the same habit to learning a new field."
-    },
-    {
-      "id": "str-lead",
-      "title": "Community leadership",
-      "detail": "First moderator for a Discord server that grew to ~50,000 members."
+      "detail": "34+ public projects, mostly learned by building. I bring the same habit to learning a new field."
     },
     {
       "id": "str-users",
       "title": "Listening to people",
-      "detail": "Led user research with educators and turned what I heard into decisions."
+      "detail": "Led research with educators and turned what I heard into decisions."
     }
   ],
   "growth": [
@@ -188,6 +169,11 @@
   ],
   "extracurriculars": [
     {
+      "id": "ec-tech-exec",
+      "title": "Tech Executive — student computing society",
+      "detail": "Part of the student body for my university's computing school (2025 — present)."
+    },
+    {
       "id": "ec-discord",
       "title": "Discord Automation Lead & Moderator",
       "detail": "Moderated and automated a community that grew to ~50,000 members (Mar 2025 — Sep 2025)."
@@ -198,17 +184,16 @@
       "detail": "Co-founded an AI coding education platform and AgentFirst, an open-source SDK for AI agent payments."
     },
     {
-      "id": "ec-oss",
-      "title": "Open source & side projects",
-      "detail": "Contributing to projects such as OpenScreen; game development in Godot 4; web experiments like trains.popped.dev."
+      "id": "ec-side",
+      "title": "Side projects",
+      "detail": "Building AI and web projects in my free time — see Projects below."
     }
   ],
   "achievements": [
-    "34+ public repositories on GitHub since 2023",
-    "buffet-clearers-overengineered — 8 stars; end-to-end Telegram analytics pipeline with visualization and ML models",
-    "Contributed to OpenScreen (screen recording tooling)",
-    "Built and deployed multiple popped.dev subdomains (trains.popped.dev, popped.dev)",
-    "Active open-source contributor across TypeScript, Rust, and Python codebases"
+    "Co-founded an education platform now live in active school classrooms",
+    "Built a semantic search engine that queries 1B+ vectors in under 100ms",
+    "First moderator of a community that grew to ~50,000 members",
+    "34+ public repositories on GitHub"
   ],
   "portfolioPlan": [
     {

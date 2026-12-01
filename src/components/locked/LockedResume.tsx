@@ -172,7 +172,11 @@ export function LockedResume() {
               data-fact-id={project.id}
             >
               <h3>
-                <a href={project.href}>{project.name}</a>
+                {"href" in project && project.href ? (
+                  <a href={project.href}>{project.name}</a>
+                ) : (
+                  project.name
+                )}
               </h3>
               <p>{project.description}</p>
             </li>
