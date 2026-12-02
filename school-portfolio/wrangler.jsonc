@@ -1,0 +1,9 @@
+// Deploys this folder as a static site on Cloudflare Workers (Pages).
+// From the repo root: npx wrangler deploy --config school-portfolio/wrangler.jsonc
+{
+  "name": "david-harris-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  }
+}

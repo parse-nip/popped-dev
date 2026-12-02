@@ -8,8 +8,10 @@ Preview locally:
 npx serve school-portfolio
 ```
 
-Deploy to Cloudflare Pages (creates the project on first run):
+Live at https://david-harris-portfolio.parse-nip.workers.dev
+
+Deploy updates (from the repo root):
 
 ```bash
-npx wrangler pages deploy school-portfolio --project-name david-harris-portfolio
+npx wrangler deploy --config school-portfolio/wrangler.jsonc
 ```
