@@ -101,7 +101,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 50.0,
             "y": 18.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/frontalis.jpg"
         },
         {
           "id": "orbicularis-oculi",
@@ -124,7 +125,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 38.0,
             "y": 34.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/orbicularis-oculi.jpg"
         },
         {
           "id": "nasalis",
@@ -143,7 +145,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 52.0,
             "y": 38.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/nasalis.jpg"
         },
         {
           "id": "orbicularis-oris",
@@ -166,7 +169,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 50.0,
             "y": 47.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/orbicularis-oris.jpg"
         },
         {
           "id": "zygomaticus-major",
@@ -187,7 +191,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 66.0,
             "y": 42.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/zygomaticus-major.jpg"
         },
         {
           "id": "zygomaticus-minor",
@@ -207,7 +212,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 66.0,
             "y": 36.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/zygomaticus-minor.jpg"
         },
         {
           "id": "depressor-anguli-oris",
@@ -227,7 +233,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 56.0,
             "y": 52.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/depressor-anguli-oris.jpg"
         },
         {
           "id": "buccinator",
@@ -249,7 +256,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 52.0,
             "y": 50.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/buccinator.jpg"
         },
         {
           "id": "temporalis",
@@ -270,7 +278,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 42.0,
             "y": 28.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/temporalis.jpg"
         },
         {
           "id": "masseter",
@@ -290,7 +299,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 40.0,
             "y": 58.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/masseter.jpg"
         },
         {
           "id": "occipitalis",
@@ -311,7 +321,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 22.0,
             "y": 33.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/occipitalis.jpg"
         },
         {
           "id": "platysma",
@@ -332,7 +343,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 38.0,
             "y": 55.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/platysma.jpg"
         },
         {
           "id": "sternocleidomastoid",
@@ -355,7 +367,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 62.0,
             "y": 50.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/sternocleidomastoid.jpg"
         },
         {
           "id": "sternohyoid",
@@ -375,7 +388,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 48.0,
             "y": 30.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/sternohyoid.jpg"
         },
         {
           "id": "scalenes",
@@ -395,7 +409,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 42.0,
             "y": 32.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/scalenes.jpg"
         },
         {
           "id": "splenius-capitis",
@@ -417,7 +432,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 55.0,
             "y": 45.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/splenius-capitis.jpg"
         },
         {
           "id": "semispinalis-capitis",
@@ -437,7 +453,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 40.0,
             "y": 45.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/semispinalis-capitis.jpg"
         },
         {
           "id": "pectoralis-major",
@@ -460,7 +477,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 70.0,
             "y": 25.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/pectoralis-major.jpg"
         },
         {
           "id": "pectoralis-minor",
@@ -480,7 +498,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 32.0,
             "y": 22.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/pectoralis-minor.jpg"
         },
         {
           "id": "external-intercostals",
@@ -499,7 +518,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 36.0,
             "y": 24.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/external-intercostals.jpg"
         },
         {
           "id": "internal-intercostals",
@@ -518,7 +538,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 42.0,
             "y": 22.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/internal-intercostals.jpg"
         },
         {
           "id": "serratus-anterior",
@@ -539,7 +560,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 27.0,
             "y": 25.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/serratus-anterior.jpg"
         },
         {
           "id": "diaphragm",
@@ -561,7 +583,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 50.0,
             "y": 56.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/diaphragm.jpg"
         },
         {
           "id": "rectus-abdominis",
@@ -583,7 +606,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 45.0,
             "y": 65.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/rectus-abdominis.jpg"
         },
         {
           "id": "external-abdominal-obliques",
@@ -606,7 +630,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 22.0,
             "y": 50.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/external-abdominal-obliques.jpg"
         },
         {
           "id": "internal-abdominal-obliques",
@@ -630,7 +655,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 76.0,
             "y": 68.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/internal-abdominal-obliques.jpg"
         },
         {
           "id": "transversus-abdominis",
@@ -653,7 +679,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 42.0,
             "y": 48.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/transversus-abdominis.jpg"
         },
         {
           "id": "anterior-rectus-sheath",
@@ -673,7 +700,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 55.0,
             "y": 50.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/anterior-rectus-sheath.jpg"
         },
         {
           "id": "linea-alba",
@@ -692,7 +720,8 @@ window.PORTFOLIO = {
           "pin": {
             "x": 52.0,
             "y": 45.0
-          }
+          },
+          "thumb": "img/muscles/thumbs/linea-alba.jpg"
         }
       ]
     },
@@ -973,7 +1002,18 @@ window.PORTFOLIO = {
             "fat": 100
           }
         }
-      ]
+      ],
+      "document": {
+        "pdf": "docs/meal-plans/sports-nutrition-meal-plans.pdf",
+        "pages": [
+          "docs/meal-plans/page-1.jpg",
+          "docs/meal-plans/page-2.jpg",
+          "docs/meal-plans/page-3.jpg",
+          "docs/meal-plans/page-4.jpg",
+          "docs/meal-plans/page-5.jpg"
+        ],
+        "label": "Sports Nutrition Meal Plans (PDF)"
+      }
     }
   ],
   "developing": [

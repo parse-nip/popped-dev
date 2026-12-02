@@ -58,27 +58,33 @@
     let quiz = false;
     let revealed = false;
 
-    const root = h("div", { class: "panel explorer", tabindex: "-1" });
+    const root = h("div", { class: "panel deck", tabindex: "-1", "aria-label": "Muscle explorer" });
     root.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") go(index + 1);
-      if (e.key === "ArrowLeft") go(index - 1);
+      if (e.target.closest("input")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
     });
 
     function go(i) {
+      const hadFocus = root.contains(document.activeElement);
       index = (i + muscles.length) % muscles.length;
       revealed = false;
       render();
-      const next = muscles[(index + 1) % muscles.length];
-      new Image().src = next.photo;
+      new Image().src = muscles[(index + 1) % muscles.length].photo;
+      // Re-rendering replaces the focused button; keep keyboard focus in the explorer.
+      if (hadFocus) root.focus({ preventScroll: true });
     }
 
-    function list(items) {
-      return h("ul", { class: "fact-list" }, items.map((t) => h("li", null, t)));
-    }
+    const factCard = (label, tone, body) =>
+      h("div", { class: `fact fact--${tone}` }, h("dt", null, label), h("dd", null, body));
+
+    const list = (items) => h("ul", { class: "fact-list" }, items.map((t) => h("li", null, t)));
 
     function render() {
       const m = muscles[index];
       const hidden = quiz && !revealed;
+      const regionMuscles = muscles.map((x, i) => ({ x, i })).filter(({ x }) => x.region === m.region);
+
       root.replaceChildren(
         h(
           "div",
@@ -112,81 +118,95 @@
                 render();
               },
             }),
+            h("span", { class: "switch", "aria-hidden": "true" }),
             "Quiz me",
           ),
         ),
+
         h(
           "div",
-          { class: "chips", "aria-label": `${m.region} muscles` },
-          muscles
-            .map((x, i) => ({ x, i }))
-            .filter(({ x }) => x.region === m.region)
-            .map(({ x, i }) =>
-              h(
-                "button",
-                { type: "button", class: "chip", "aria-pressed": String(i === index), onclick: () => go(i) },
-                x.name,
-              ),
+          { class: "progress", role: "img", "aria-label": `Muscle ${index + 1} of ${muscles.length}` },
+          regions.map((r) =>
+            h(
+              "div",
+              { class: "progress-group" },
+              muscles
+                .map((x, i) => ({ x, i }))
+                .filter(({ x }) => x.region === r)
+                .map(({ i }) => h("span", { class: i < index ? "is-past" : i === index ? "is-current" : "" })),
             ),
+          ),
         ),
+
         h(
           "div",
-          { class: "explorer-body" },
+          { class: "deck-stage" },
           h(
             "figure",
-            { class: "explorer-photo" },
+            { class: "deck-photo" },
             h("img", { src: m.photo, alt: `${m.name} labeled on a classroom anatomy model` }),
             m.pin
-              ? h("span", {
-                  class: "pin",
-                  "aria-hidden": "true",
-                  style: { left: `${m.pin.x}%`, top: `${m.pin.y}%` },
-                })
+              ? h("span", { class: "pin", "aria-hidden": "true", style: { left: `${m.pin.x}%`, top: `${m.pin.y}%` } })
               : null,
+            h("figcaption", null, "Our photo of the classroom model"),
           ),
           h(
             "div",
-            { class: "explorer-info", "aria-live": "polite" },
-            h("p", { class: "kicker" }, `${m.region} · ${index + 1} of ${muscles.length}`),
-            h("h3", { class: "explorer-name" }, m.name),
+            { class: "deck-info", "aria-live": "polite" },
+            h(
+              "p",
+              { class: "deck-kicker" },
+              h("span", { class: "region-pill" }, m.region),
+              h("span", { class: "meta" }, `${String(index + 1).padStart(2, "0")} / ${muscles.length}`),
+            ),
+            h("h3", { class: "deck-name" }, m.name),
             h(
               "dl",
               { class: "facts" },
-              h(
-                "div",
-                null,
-                h("dt", null, "Action"),
-                h(
-                  "dd",
-                  null,
-                  hidden
-                    ? h(
-                        "button",
-                        {
-                          type: "button",
-                          class: "reveal",
-                          onclick: () => {
-                            revealed = true;
-                            render();
-                          },
-                        },
-                        "What does it do? Reveal",
-                      )
-                    : list(m.action),
-                ),
+              factCard(
+                "Action",
+                "action",
+                hidden
+                  ? h(
+                      "button",
+                      { type: "button", class: "reveal", onclick: () => { revealed = true; render(); } },
+                      "What does it do? Tap to reveal",
+                    )
+                  : list(m.action),
               ),
-              h("div", null, h("dt", null, "Origin"), h("dd", null, list(m.origin))),
-              h("div", null, h("dt", null, "Insertion"), h("dd", null, list(m.insertion))),
+              factCard("Origin", "origin", list(m.origin)),
+              factCard("Insertion", "insertion", list(m.insertion)),
             ),
             h(
               "div",
-              { class: "arrows" },
-              h("button", { type: "button", "aria-label": "Previous muscle", onclick: () => go(index - 1) }, "←"),
-              h("button", { type: "button", "aria-label": "Next muscle", onclick: () => go(index + 1) }, "→"),
+              { class: "deck-nav" },
+              h("button", { type: "button", class: "nav-btn", "aria-label": "Previous muscle", onclick: () => go(index - 1) }, "←"),
+              h("button", { type: "button", class: "nav-btn", "aria-label": "Next muscle", onclick: () => go(index + 1) }, "→"),
+              h("span", { class: "hint" }, "Use ← → keys to flip through"),
+            ),
+          ),
+        ),
+
+        h(
+          "div",
+          { class: "filmstrip", "aria-label": `${m.region} muscles` },
+          regionMuscles.map(({ x, i }) =>
+            h(
+              "button",
+              {
+                type: "button",
+                class: "thumb",
+                "aria-current": String(i === index),
+                "aria-label": x.name,
+                onclick: () => go(i),
+              },
+              h("img", { src: x.thumb || x.photo, alt: "", loading: "lazy" }),
+              h("span", null, x.name),
             ),
           ),
         ),
       );
+      root.querySelector(".thumb[aria-current='true']")?.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
 
     render();
@@ -200,12 +220,65 @@
     { key: "fat", label: "Fat", kcalPerGram: 9 },
   ];
 
+  function documentView(doc) {
+    return h(
+      "div",
+      { class: "docview" },
+      h(
+        "div",
+        { class: "docview-bar" },
+        h("span", { class: "docview-file" }, h("span", { class: "docview-icon", "aria-hidden": "true" }, "PDF"), doc.label),
+        h(
+          "div",
+          { class: "docview-actions" },
+          h("a", { class: "button-secondary button-sm", href: doc.pdf, target: "_blank", rel: "noopener" }, "Open"),
+          h("a", { class: "button-primary button-sm", href: doc.pdf, download: "" }, "Download PDF"),
+        ),
+      ),
+      h(
+        "div",
+        { class: "docview-pages" },
+        doc.pages.map((src, i) =>
+          h(
+            "figure",
+            { class: "docview-page" },
+            h("img", { src, alt: `Page ${i + 1} of ${doc.pages.length}`, loading: i === 0 ? "eager" : "lazy" }),
+            h("figcaption", null, `${i + 1} / ${doc.pages.length}`),
+          ),
+        ),
+      ),
+    );
+  }
+
   function mealPlan(work) {
     let dayId = work.days[0].id;
+    let view = "interactive";
     const maxKcal = Math.max(...work.days.flatMap((d) => d.meals.map((m) => m.kcal)));
     const root = h("div", { class: "panel mealplan" });
 
+    function viewSwitch() {
+      if (!work.document) return null;
+      return h(
+        "div",
+        { class: "segmented segmented--quiet", role: "tablist", "aria-label": "View" },
+        [
+          ["interactive", "Interactive"],
+          ["document", "Document"],
+        ].map(([id, label]) =>
+          h(
+            "button",
+            { type: "button", role: "tab", "aria-selected": String(view === id), onclick: () => { view = id; render(); } },
+            label,
+          ),
+        ),
+      );
+    }
+
     function render() {
+      if (view === "document") {
+        root.replaceChildren(h("div", { class: "panel-bar panel-bar--end" }, viewSwitch()), documentView(work.document));
+        return;
+      }
       const day = work.days.find((d) => d.id === dayId);
       root.replaceChildren(
         h(
@@ -230,6 +303,7 @@
               ),
             ),
           ),
+          viewSwitch(),
         ),
         h(
           "div",
