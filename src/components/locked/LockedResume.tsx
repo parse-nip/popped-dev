@@ -1,5 +1,6 @@
 import { getExperience } from "@/lib/experience";
 import { MuscleExplorer } from "@/components/school/MuscleExplorer";
+import { MealPlan } from "@/components/school/MealPlan";
 
 /**
  * Renders owner facts from locked JSON. Community contributors may restyle
@@ -111,7 +112,7 @@ export function LockedResume() {
 
       <section id="school-work" data-design-id="schoolwork.section">
         <h2 data-design-id="schoolwork.heading">School work</h2>
-        <div>
+        <div className="locked-resume-works">
           {data.schoolWork.map((work) => (
             <article key={work.id} className="locked-resume-work" data-fact-id={work.id}>
               <div className="locked-resume-row">
@@ -120,7 +121,10 @@ export function LockedResume() {
               </div>
               <p className="locked-resume-meta">{work.kind}</p>
               <p>{work.summary}</p>
-              <MuscleExplorer muscles={work.muscles} />
+              {"muscles" in work && work.muscles ? <MuscleExplorer muscles={work.muscles} /> : null}
+              {"days" in work && work.days ? (
+                <MealPlan days={work.days} targets={work.targets} foodSources={work.foodSources} />
+              ) : null}
             </article>
           ))}
         </div>
@@ -132,19 +136,34 @@ export function LockedResume() {
           {data.developing.map((item) => (
             <li
               key={item.id}
-              className="locked-resume-card"
+              className="locked-resume-card locked-resume-track"
               data-design-id={`developing.item.${item.id}`}
               data-fact-id={item.id}
             >
-              <h3>{item.area}</h3>
-              {"done" in item && item.done ? (
-                <p>
-                  <span className="locked-resume-plan-label">Done</span> {item.done}
-                </p>
-              ) : null}
-              <p>
-                <span className="locked-resume-next-label">Next</span> {item.next}
-              </p>
+              <div className="locked-resume-track-head">
+                <h3>{item.area}</h3>
+                <span className="locked-resume-meta">
+                  {item.done.length} done · 1 next
+                </span>
+              </div>
+              <div
+                className="locked-resume-track-bar"
+                role="img"
+                aria-label={`${item.done.length} of ${item.done.length + 1} steps done`}
+              >
+                {item.done.map((_, i) => (
+                  <span key={i} className="is-done" />
+                ))}
+                <span />
+              </div>
+              <ul className="locked-resume-checklist">
+                {item.done.map((step) => (
+                  <li key={step} className="is-done">
+                    {step}
+                  </li>
+                ))}
+                <li className="is-next">{item.next}</li>
+              </ul>
             </li>
           ))}
         </ul>
