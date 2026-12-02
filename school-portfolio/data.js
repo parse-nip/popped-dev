@@ -1098,6 +1098,11 @@ window.PORTFOLIO = {
   ],
   "extracurriculars": [
     {
+      "id": "ec-swim",
+      "title": "Swim team",
+      "detail": "Member of the swim team."
+    },
+    {
       "id": "ec-tech-exec",
       "title": "Tech Executive, student computing society",
       "detail": "2025 to present."
