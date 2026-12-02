@@ -76,6 +76,643 @@
       "issuer": "American Heart Association"
     }
   ],
+  "schoolWork": [
+    {
+      "id": "sw-skeletal-muscles",
+      "title": "Skeletal Muscles: Head, Neck, Thorax, Abdomen",
+      "course": "Anatomy & Physiology",
+      "kind": "Group presentation (2 people), 29 slides",
+      "summary": "We identified 29 muscles on the classroom anatomy models, photographed and labeled each one, and listed its action, origin, and insertion. Click a muscle to see our photo and notes.",
+      "muscles": [
+        {
+          "id": "frontalis",
+          "name": "Frontalis",
+          "region": "Head",
+          "action": [
+            "Elevation of eyebrows",
+            "Creases skin of forehead",
+            "Moves scalp forward (works with occipitalis muscle)"
+          ],
+          "origin": [
+            "Epicranial aponeurosis"
+          ],
+          "insertion": [
+            "Skin of eyebrow and forehead",
+            "Blends with orbicularis oculi muscle"
+          ],
+          "photo": "/school-work/skeletal-muscles/frontalis.jpg",
+          "pin": {
+            "x": 50.0,
+            "y": 18.0
+          }
+        },
+        {
+          "id": "orbicularis-oculi",
+          "name": "Orbicularis oculi",
+          "region": "Head",
+          "action": [
+            "Closes eyelids",
+            "Compresses lacrimal sac"
+          ],
+          "origin": [
+            "Medial palpebral ligament",
+            "Frontal process of maxilla",
+            "Lacrimal bone"
+          ],
+          "insertion": [
+            "Skin around orbit",
+            "Tarsal plates of eyelids"
+          ],
+          "photo": "/school-work/skeletal-muscles/orbicularis-oculi.jpg",
+          "pin": {
+            "x": 38.0,
+            "y": 34.0
+          }
+        },
+        {
+          "id": "nasalis",
+          "name": "Nasalis",
+          "region": "Head",
+          "action": [
+            "Widen naris (flares nostril)"
+          ],
+          "origin": [
+            "Maxilla"
+          ],
+          "insertion": [
+            "Alar cartilage (of nose)"
+          ],
+          "photo": "/school-work/skeletal-muscles/nasalis.jpg",
+          "pin": {
+            "x": 52.0,
+            "y": 38.0
+          }
+        },
+        {
+          "id": "orbicularis-oris",
+          "name": "Orbicularis oris",
+          "region": "Head",
+          "action": [
+            "Closes lips",
+            "Protrudes lips (pucker)"
+          ],
+          "origin": [
+            "Skin around mouth",
+            "Mandible (midline)",
+            "Maxilla (midline)"
+          ],
+          "insertion": [
+            "Lips",
+            "Interdigitation with fibers from opposite side"
+          ],
+          "photo": "/school-work/skeletal-muscles/orbicularis-oris.jpg",
+          "pin": {
+            "x": 50.0,
+            "y": 47.0
+          }
+        },
+        {
+          "id": "zygomaticus-major",
+          "name": "Zygomaticus major",
+          "region": "Head",
+          "action": [
+            "Elevates angle of mouth",
+            "Retracts angle of mouth (smile)"
+          ],
+          "origin": [
+            "Zygomatic bone"
+          ],
+          "insertion": [
+            "Angle of mouth",
+            "Blends with orbicularis oris"
+          ],
+          "photo": "/school-work/skeletal-muscles/zygomaticus-major.jpg",
+          "pin": {
+            "x": 66.0,
+            "y": 42.0
+          }
+        },
+        {
+          "id": "zygomaticus-minor",
+          "name": "Zygomaticus minor",
+          "region": "Head",
+          "action": [
+            "Elevates upper lip"
+          ],
+          "origin": [
+            "Zygomatic bone"
+          ],
+          "insertion": [
+            "Skin of upper lip",
+            "Muscle of upper lip"
+          ],
+          "photo": "/school-work/skeletal-muscles/zygomaticus-minor.jpg",
+          "pin": {
+            "x": 66.0,
+            "y": 36.0
+          }
+        },
+        {
+          "id": "depressor-anguli-oris",
+          "name": "Depressor anguli oris",
+          "region": "Head",
+          "action": [
+            "Depresses angle of mouth (frown)"
+          ],
+          "origin": [
+            "Oblique line of mandible"
+          ],
+          "insertion": [
+            "Skin at angle of mouth",
+            "Muscle at angle of mouth"
+          ],
+          "photo": "/school-work/skeletal-muscles/depressor-anguli-oris.jpg",
+          "pin": {
+            "x": 56.0,
+            "y": 52.0
+          }
+        },
+        {
+          "id": "buccinator",
+          "name": "Buccinator",
+          "region": "Head",
+          "action": [
+            "Compresses cheek against teeth",
+            "Holds food between teeth",
+            "Helps chewing and blowing"
+          ],
+          "origin": [
+            "Alveolar processes of maxilla and mandible",
+            "Pterygomandibular raphe"
+          ],
+          "insertion": [
+            "Orbicularis oris at angle of mouth"
+          ],
+          "photo": "/school-work/skeletal-muscles/buccinator.jpg",
+          "pin": {
+            "x": 52.0,
+            "y": 50.0
+          }
+        },
+        {
+          "id": "temporalis",
+          "name": "Temporalis",
+          "region": "Head",
+          "action": [
+            "Elevates mandible",
+            "Retracts mandible"
+          ],
+          "origin": [
+            "Temporal fossa"
+          ],
+          "insertion": [
+            "Coronoid process",
+            "Anterior ramus of mandible"
+          ],
+          "photo": "/school-work/skeletal-muscles/temporalis.jpg",
+          "pin": {
+            "x": 42.0,
+            "y": 28.0
+          }
+        },
+        {
+          "id": "masseter",
+          "name": "Masseter",
+          "region": "Head",
+          "action": [
+            "Elevates mandible"
+          ],
+          "origin": [
+            "Zygomatic arch"
+          ],
+          "insertion": [
+            "Lateral surface of mandibular ramus",
+            "Angle of mandible"
+          ],
+          "photo": "/school-work/skeletal-muscles/masseter.jpg",
+          "pin": {
+            "x": 40.0,
+            "y": 58.0
+          }
+        },
+        {
+          "id": "occipitalis",
+          "name": "Occipitalis",
+          "region": "Head",
+          "action": [
+            "Pulls scalp backward",
+            "Tenses galea aponeurotica"
+          ],
+          "origin": [
+            "Occipital bone",
+            "Mastoid process of temporal bone"
+          ],
+          "insertion": [
+            "Galea aponeurotica"
+          ],
+          "photo": "/school-work/skeletal-muscles/occipitalis.jpg",
+          "pin": {
+            "x": 22.0,
+            "y": 33.0
+          }
+        },
+        {
+          "id": "platysma",
+          "name": "Platysma",
+          "region": "Neck",
+          "action": [
+            "Depresses mandible and lower lip",
+            "Tenses skin of neck"
+          ],
+          "origin": [
+            "Fascia over pectoralis major and deltoid"
+          ],
+          "insertion": [
+            "Inferior border of mandible",
+            "Skin at corner of mouth"
+          ],
+          "photo": "/school-work/skeletal-muscles/platysma.jpg",
+          "pin": {
+            "x": 38.0,
+            "y": 55.0
+          }
+        },
+        {
+          "id": "sternocleidomastoid",
+          "name": "Sternocleidomastoid",
+          "region": "Neck",
+          "action": [
+            "Flexes neck",
+            "Rotates head to opposite side",
+            "Extends head (both sides together)"
+          ],
+          "origin": [
+            "Manubrium of sternum",
+            "Medial clavicle"
+          ],
+          "insertion": [
+            "Mastoid process of temporal bone",
+            "Superior nuchal line"
+          ],
+          "photo": "/school-work/skeletal-muscles/sternocleidomastoid.jpg",
+          "pin": {
+            "x": 62.0,
+            "y": 50.0
+          }
+        },
+        {
+          "id": "sternohyoid",
+          "name": "Sternohyoid",
+          "region": "Neck",
+          "action": [
+            "Depresses hyoid bone"
+          ],
+          "origin": [
+            "Manubrium",
+            "Medial end of clavicle"
+          ],
+          "insertion": [
+            "Body of hyoid bone"
+          ],
+          "photo": "/school-work/skeletal-muscles/sternohyoid.jpg",
+          "pin": {
+            "x": 48.0,
+            "y": 30.0
+          }
+        },
+        {
+          "id": "scalenes",
+          "name": "Scalenes",
+          "region": "Neck",
+          "action": [
+            "Elevates ribs 1-2",
+            "Flexes neck"
+          ],
+          "origin": [
+            "Transverse processes of C3-C7"
+          ],
+          "insertion": [
+            "Ribs 1 and 2"
+          ],
+          "photo": "/school-work/skeletal-muscles/scalenes.jpg",
+          "pin": {
+            "x": 42.0,
+            "y": 32.0
+          }
+        },
+        {
+          "id": "splenius-capitis",
+          "name": "Splenius capitis",
+          "region": "Neck",
+          "action": [
+            "Extends head and neck",
+            "Rotates head to same side"
+          ],
+          "origin": [
+            "Spinous processes C7-T3",
+            "Ligamentum nuchae"
+          ],
+          "insertion": [
+            "Mastoid process of temporal bone",
+            "Superior nuchal line"
+          ],
+          "photo": "/school-work/skeletal-muscles/splenius-capitis.jpg",
+          "pin": {
+            "x": 55.0,
+            "y": 45.0
+          }
+        },
+        {
+          "id": "semispinalis-capitis",
+          "name": "Semispinalis capitis",
+          "region": "Neck",
+          "action": [
+            "Extends head",
+            "Rotates head to opposite side"
+          ],
+          "origin": [
+            "Transverse processes C7-T6"
+          ],
+          "insertion": [
+            "Occipital bone between nuchal lines"
+          ],
+          "photo": "/school-work/skeletal-muscles/semispinalis-capitis.jpg",
+          "pin": {
+            "x": 40.0,
+            "y": 45.0
+          }
+        },
+        {
+          "id": "pectoralis-major",
+          "name": "Pectoralis major",
+          "region": "Thorax",
+          "action": [
+            "Adducts humerus",
+            "Medially rotates humerus",
+            "Flexes humerus"
+          ],
+          "origin": [
+            "Medial clavicle",
+            "Sternum",
+            "Costal cartilages of ribs 1-6"
+          ],
+          "insertion": [
+            "Intertubercular groove of humerus"
+          ],
+          "photo": "/school-work/skeletal-muscles/pectoralis-major.jpg",
+          "pin": {
+            "x": 70.0,
+            "y": 25.0
+          }
+        },
+        {
+          "id": "pectoralis-minor",
+          "name": "Pectoralis minor",
+          "region": "Thorax",
+          "action": [
+            "Depresses scapula",
+            "Protracts scapula"
+          ],
+          "origin": [
+            "Ribs 3-5"
+          ],
+          "insertion": [
+            "Coracoid process of scapula"
+          ],
+          "photo": "/school-work/skeletal-muscles/pectoralis-minor.jpg",
+          "pin": {
+            "x": 32.0,
+            "y": 22.0
+          }
+        },
+        {
+          "id": "external-intercostals",
+          "name": "External intercostals",
+          "region": "Thorax",
+          "action": [
+            "Elevate ribs (inhalation)"
+          ],
+          "origin": [
+            "Inferior border of rib above"
+          ],
+          "insertion": [
+            "Superior border of rib below"
+          ],
+          "photo": "/school-work/skeletal-muscles/external-intercostals.jpg",
+          "pin": {
+            "x": 36.0,
+            "y": 24.0
+          }
+        },
+        {
+          "id": "internal-intercostals",
+          "name": "Internal intercostals",
+          "region": "Thorax",
+          "action": [
+            "Depress ribs (forced exhalation)"
+          ],
+          "origin": [
+            "Costal groove of rib above"
+          ],
+          "insertion": [
+            "Superior border of rib below"
+          ],
+          "photo": "/school-work/skeletal-muscles/internal-intercostals.jpg",
+          "pin": {
+            "x": 42.0,
+            "y": 22.0
+          }
+        },
+        {
+          "id": "serratus-anterior",
+          "name": "Serratus anterior",
+          "region": "Thorax",
+          "action": [
+            "Protracts scapula",
+            "Rotates scapula upward",
+            "Holds scapula against thoracic wall"
+          ],
+          "origin": [
+            "Outer surfaces of ribs 1-8"
+          ],
+          "insertion": [
+            "Medial border of scapula"
+          ],
+          "photo": "/school-work/skeletal-muscles/serratus-anterior.jpg",
+          "pin": {
+            "x": 27.0,
+            "y": 25.0
+          }
+        },
+        {
+          "id": "diaphragm",
+          "name": "Diaphragm",
+          "region": "Thorax",
+          "action": [
+            "Main muscle of inhalation",
+            "Flattens to enlarge thoracic cavity"
+          ],
+          "origin": [
+            "Xiphoid process",
+            "Ribs 7-12",
+            "Lumbar vertebrae L1-L3"
+          ],
+          "insertion": [
+            "Central tendon"
+          ],
+          "photo": "/school-work/skeletal-muscles/diaphragm.jpg",
+          "pin": {
+            "x": 50.0,
+            "y": 56.0
+          }
+        },
+        {
+          "id": "rectus-abdominis",
+          "name": "Rectus abdominis",
+          "region": "Abdomen",
+          "action": [
+            "Flexes trunk",
+            "Compresses abdomen"
+          ],
+          "origin": [
+            "Pubic symphysis",
+            "Pubic crest"
+          ],
+          "insertion": [
+            "Xiphoid process",
+            "Costal cartilages of ribs 5-7"
+          ],
+          "photo": "/school-work/skeletal-muscles/rectus-abdominis.jpg",
+          "pin": {
+            "x": 45.0,
+            "y": 65.0
+          }
+        },
+        {
+          "id": "external-abdominal-obliques",
+          "name": "External abdominal obliques",
+          "region": "Abdomen",
+          "action": [
+            "Flexes trunk",
+            "Rotates trunk to opposite side",
+            "Compresses abdomen"
+          ],
+          "origin": [
+            "Outer surfaces of ribs 5-12"
+          ],
+          "insertion": [
+            "Linea alba",
+            "Iliac crest",
+            "Pubic tubercle"
+          ],
+          "photo": "/school-work/skeletal-muscles/external-abdominal-obliques.jpg",
+          "pin": {
+            "x": 22.0,
+            "y": 50.0
+          }
+        },
+        {
+          "id": "internal-abdominal-obliques",
+          "name": "Internal abdominal obliques",
+          "region": "Abdomen",
+          "action": [
+            "Flexes trunk",
+            "Rotates trunk to same side",
+            "Compresses abdomen"
+          ],
+          "origin": [
+            "Thoracolumbar fascia",
+            "Iliac crest",
+            "Inguinal ligament"
+          ],
+          "insertion": [
+            "Ribs 10-12",
+            "Linea alba"
+          ],
+          "photo": "/school-work/skeletal-muscles/internal-abdominal-obliques.jpg",
+          "pin": {
+            "x": 76.0,
+            "y": 68.0
+          }
+        },
+        {
+          "id": "transversus-abdominis",
+          "name": "Transversus abdominis",
+          "region": "Abdomen",
+          "action": [
+            "Compresses abdominal contents",
+            "Stabilizes trunk"
+          ],
+          "origin": [
+            "Costal cartilages 7-12",
+            "Thoracolumbar fascia",
+            "Iliac crest"
+          ],
+          "insertion": [
+            "Linea alba",
+            "Pubic crest"
+          ],
+          "photo": "/school-work/skeletal-muscles/transversus-abdominis.jpg",
+          "pin": {
+            "x": 42.0,
+            "y": 48.0
+          }
+        },
+        {
+          "id": "anterior-rectus-sheath",
+          "name": "Anterior rectus sheath",
+          "region": "Abdomen",
+          "action": [
+            "Encloses and supports rectus abdominis"
+          ],
+          "origin": [
+            "Aponeuroses of external and internal obliques"
+          ],
+          "insertion": [
+            "Linea alba",
+            "Pubic crest"
+          ],
+          "photo": "/school-work/skeletal-muscles/anterior-rectus-sheath.jpg",
+          "pin": {
+            "x": 55.0,
+            "y": 50.0
+          }
+        },
+        {
+          "id": "linea-alba",
+          "name": "Linea alba",
+          "region": "Abdomen",
+          "action": [
+            "Connects left and right abdominal muscles"
+          ],
+          "origin": [
+            "Xiphoid process"
+          ],
+          "insertion": [
+            "Pubic symphysis"
+          ],
+          "photo": "/school-work/skeletal-muscles/linea-alba.jpg",
+          "pin": {
+            "x": 52.0,
+            "y": 45.0
+          }
+        }
+      ]
+    }
+  ],
+  "developing": [
+    {
+      "id": "dev-anatomy",
+      "area": "Anatomy & Physiology",
+      "done": "Skeletal muscles of the head, neck, thorax, and abdomen (see School work).",
+      "next": "Upper and lower limb muscles, and how muscle groups work together in common lifts."
+    },
+    {
+      "id": "dev-nutrition",
+      "area": "Sports Nutrition",
+      "next": "A one-day meal plan for an athlete on a training day, with the reasoning for each meal."
+    }
+  ],
   "projects": [
     {
       "id": "proj-noogle",
@@ -100,6 +737,7 @@
     }
   ],
   "skills": [
+    "Exercise Science: Anatomy & physiology, muscle actions / origins / insertions, BLS (CPR & AED)",
     "Languages: Python, TypeScript",
     "Frontend: React, Next.js, HTML/CSS",
     "Backend: FastAPI, Node.js",

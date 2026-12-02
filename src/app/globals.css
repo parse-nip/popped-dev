@@ -3298,3 +3298,302 @@ body[data-design-embed="1"] .design-embed-editing-target {
   font-size: 13px;
   color: var(--color-text-muted);
 }
+/* School work: interactive Skeletal Muscles presentation */
+@layer components {
+  #locked-resume #school-work > div {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: 1.25rem;
+  }
+
+  #locked-resume .locked-resume-work {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  #locked-resume .locked-resume-next-label {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    margin-right: 6px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--color-accent-blue, #eef3ff);
+    color: var(--color-accent-blue-text, #315fdc);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .muscle-explorer {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border, #e8e8e6);
+    border-radius: 24px;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+  }
+
+  .muscle-explorer button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .muscle-explorer button:focus-visible,
+  .muscle-explorer input:focus-visible {
+    outline: 2px solid var(--color-accent-blue-text, #315fdc);
+    outline-offset: 2px;
+  }
+
+  .muscle-explorer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .muscle-explorer-regions {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--color-surface-muted, #f1f1ef);
+  }
+
+  .muscle-explorer-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--color-text-secondary, #666);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .muscle-explorer-region[aria-selected="true"] {
+    background: var(--color-surface, #fff);
+    color: var(--color-text-primary, #111);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .muscle-explorer-count {
+    font-size: 11px;
+    color: var(--color-text-muted, #8a8a8a);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .muscle-explorer-quiz {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    font-size: 13px;
+    color: var(--color-text-secondary, #666);
+    cursor: pointer;
+  }
+
+  .muscle-explorer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.85rem;
+  }
+
+  .muscle-explorer-chip {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border, #e8e8e6);
+    border-radius: 999px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text-secondary, #666);
+    font-size: 13px;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+  }
+
+  .muscle-explorer-chip:hover {
+    border-color: var(--color-border-strong, #d8d8d5);
+    color: var(--color-text-primary, #111);
+  }
+
+  .muscle-explorer-chip[aria-pressed="true"] {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+  }
+
+  .muscle-explorer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: 1rem;
+  }
+
+  .muscle-explorer-photo {
+    position: relative;
+    align-self: start;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--color-surface-muted, #f1f1ef);
+  }
+
+  .muscle-explorer-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: muscle-fade 220ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .muscle-explorer-pin {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2.5px solid #fff;
+    border-radius: 50%;
+    background: #e5484d;
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.55);
+    animation: muscle-pin 1.8s ease-out infinite;
+  }
+
+  .muscle-explorer-info {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem 0.25rem 0;
+  }
+
+  .muscle-explorer-kicker {
+    font-size: 12px;
+    color: var(--color-text-muted, #8a8a8a);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #locked-resume .muscle-explorer-name {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    font-weight: 620;
+  }
+
+  .muscle-explorer-facts {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0 0;
+  }
+
+  .muscle-explorer-facts dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted, #8a8a8a);
+  }
+
+  .muscle-explorer-facts dd {
+    margin: 0.3rem 0 0;
+  }
+
+  #locked-resume .muscle-explorer-facts ul {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  #locked-resume .muscle-explorer-facts li {
+    display: block;
+    color: var(--color-text-primary, #111);
+  }
+
+  .muscle-explorer-reveal {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px dashed var(--color-border-strong, #d8d8d5);
+    border-radius: 12px;
+    background: var(--color-surface-soft, #f6f6f5);
+    color: var(--color-text-secondary, #666);
+    font-size: 14px;
+  }
+
+  .muscle-explorer-nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.25rem;
+  }
+
+  .muscle-explorer-nav button {
+    width: 44px;
+    height: 40px;
+    border: 1px solid var(--color-border, #e8e8e6);
+    border-radius: 12px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text-primary, #111);
+    font-size: 16px;
+  }
+
+  .muscle-explorer-nav button:hover {
+    background: var(--color-surface-soft, #f6f6f5);
+  }
+
+  @keyframes muscle-pin {
+    0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.55); }
+    100% { box-shadow: 0 0 0 14px rgba(229, 72, 77, 0); }
+  }
+
+  @keyframes muscle-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .muscle-explorer-pin,
+    .muscle-explorer-photo img {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .muscle-explorer {
+      padding: 0.75rem;
+      border-radius: 20px;
+    }
+
+    .muscle-explorer-body {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .muscle-explorer-photo {
+      max-width: 260px;
+      justify-self: center;
+      width: 100%;
+    }
+
+    .muscle-explorer-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .muscle-explorer-chip {
+      flex-shrink: 0;
+    }
+
+    .muscle-explorer-regions {
+      width: 100%;
+    }
+
+    .muscle-explorer-region {
+      flex: 1;
+      justify-content: center;
+      padding: 0 6px;
+    }
+  }
+}

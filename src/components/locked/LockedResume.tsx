@@ -1,4 +1,5 @@
 import { getExperience } from "@/lib/experience";
+import { MuscleExplorer } from "@/components/school/MuscleExplorer";
 
 /**
  * Renders owner facts from locked JSON. Community contributors may restyle
@@ -103,6 +104,47 @@ export function LockedResume() {
             >
               <h3>{item.title}</h3>
               <p>{item.issuer}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="school-work" data-design-id="schoolwork.section">
+        <h2 data-design-id="schoolwork.heading">School work</h2>
+        <div>
+          {data.schoolWork.map((work) => (
+            <article key={work.id} className="locked-resume-work" data-fact-id={work.id}>
+              <div className="locked-resume-row">
+                <h3>{work.title}</h3>
+                <span className="locked-resume-meta">{work.course}</span>
+              </div>
+              <p className="locked-resume-meta">{work.kind}</p>
+              <p>{work.summary}</p>
+              <MuscleExplorer muscles={work.muscles} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="developing" data-design-id="developing.section">
+        <h2 data-design-id="developing.heading">Areas I&apos;m developing</h2>
+        <ul className="locked-resume-grid">
+          {data.developing.map((item) => (
+            <li
+              key={item.id}
+              className="locked-resume-card"
+              data-design-id={`developing.item.${item.id}`}
+              data-fact-id={item.id}
+            >
+              <h3>{item.area}</h3>
+              {"done" in item && item.done ? (
+                <p>
+                  <span className="locked-resume-plan-label">Done</span> {item.done}
+                </p>
+              ) : null}
+              <p>
+                <span className="locked-resume-next-label">Next</span> {item.next}
+              </p>
             </li>
           ))}
         </ul>
