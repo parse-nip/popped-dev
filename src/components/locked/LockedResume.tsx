@@ -46,19 +46,6 @@ export function LockedResume() {
             </a>
           ))}
         </p>
-        <dl className="locked-resume-highlights" data-design-id="hero.highlights">
-          {data.highlights.map((item) => (
-            <div
-              key={item.id}
-              className="locked-resume-highlight"
-              data-design-id={`hero.highlight.${item.id}`}
-              data-fact-id={item.id}
-            >
-              <dt>{item.value}</dt>
-              <dd>{item.label}</dd>
-            </div>
-          ))}
-        </dl>
       </header>
 
       <section id="about" data-design-id="about.section">
@@ -100,6 +87,22 @@ export function LockedResume() {
               {item.details.map((detail, i) => (
                 <p key={i}>{detail}</p>
               ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="certifications" data-design-id="certifications.section">
+        <h2 data-design-id="certifications.heading">Certifications</h2>
+        <ul>
+          {data.certifications.map((item) => (
+            <li
+              key={item.id}
+              data-design-id={`certifications.item.${item.id}`}
+              data-fact-id={item.id}
+            >
+              <h3>{item.title}</h3>
+              <p>{item.issuer}</p>
             </li>
           ))}
         </ul>

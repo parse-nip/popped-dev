@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "parse-nip",
-    "tagline": "Exercise Science student. Co-founder of an AI coding platform used in real school classrooms.",
+    "tagline": "Exercise Science student. Co-founded AgentFirst, an open-source SDK that lets AI agents make payments.",
     "links": [
       {
         "label": "github.com/parse-nip",
@@ -17,39 +17,27 @@
       }
     ]
   },
-  "about": "I study Exercise Science and build software on the side. Since 2023 I've shipped 34+ public projects, co-founded two startups, and helped run an online community of ~50,000 people.",
-  "highlights": [
-    {
-      "id": "hl-classrooms",
-      "value": "Live",
-      "label": "in school classrooms"
-    },
-    {
-      "id": "hl-community",
-      "value": "~50k",
-      "label": "community members moderated"
-    },
-    {
-      "id": "hl-vectors",
-      "value": "1B+",
-      "label": "vectors searched in <100ms"
-    },
-    {
-      "id": "hl-repos",
-      "value": "34+",
-      "label": "public GitHub projects"
-    }
-  ],
+  "about": "I study Exercise Science and build software on the side. My biggest project so far is AgentFirst, an SDK for AI agents that need to pay for things.",
   "experience": [
     {
+      "id": "exp-agentfirst",
+      "title": "Co-Founder & Product Engineer, AgentFirst",
+      "period": {
+        "start": "2025-11",
+        "end": "2026-02",
+        "label": "Nov 2025 — Feb 2026"
+      },
+      "description": "Built an open-source SDK that lets AI agents send and receive payments using stablecoins. I designed the developer API and built the payment integration."
+    },
+    {
       "id": "exp-edtech",
-      "title": "Co-Founder & Product Engineer",
+      "title": "Co-Founder & Product Engineer, coding education platform",
       "period": {
         "start": "2025-11",
         "end": null,
         "label": "Nov 2025 — present"
       },
-      "description": "Built and shipped a full-stack AI-powered coding education platform (Next.js, TypeScript, FastAPI) now running live in active school classrooms. Drove product strategy through direct educator research, turning feedback into a lesson pipeline that adapts to each student. Led sales conversations with schools and coding centers and developed tiered pricing models."
+      "description": "Built an AI coding platform for schools with Next.js, TypeScript, and FastAPI. Talked with teachers to decide what to build, and handled early conversations with schools and coding centers."
     },
     {
       "id": "exp-fintech-intern",
@@ -59,17 +47,7 @@
         "end": "2026-05",
         "label": "Nov 2025 — May 2026"
       },
-      "description": "Engineered production-ready financial calculators in Python, backed by comprehensive FastAPI test coverage."
-    },
-    {
-      "id": "exp-agentfirst",
-      "title": "Co-Founder & Product Engineer, AgentFirst",
-      "period": {
-        "start": "2025-11",
-        "end": "2026-02",
-        "label": "Nov 2025 — Feb 2026"
-      },
-      "description": "Developing an open-source SDK that lets autonomous AI agents make transactions using stablecoin payment rails. Designed the full developer-facing API and payment integration end to end."
+      "description": "Built financial calculators in Python and wrote tests for them with FastAPI."
     },
     {
       "id": "exp-community",
@@ -79,7 +57,7 @@
         "end": "2025-09",
         "label": "Mar 2025 — Sep 2025"
       },
-      "description": "First moderator on a server that scaled to ~50,000 members. Built and shipped AI-powered bots that replaced manual moderation and engagement workflows."
+      "description": "First moderator of a large Discord server. Built bots that took over a lot of the manual moderation."
     }
   ],
   "education": [
@@ -91,27 +69,34 @@
       ]
     }
   ],
+  "certifications": [
+    {
+      "id": "cert-bls",
+      "title": "BLS (CPR & AED)",
+      "issuer": "American Heart Association"
+    }
+  ],
   "projects": [
     {
       "id": "proj-noogle",
       "name": "Noogle (2026)",
-      "description": "Custom semantic search engine querying 1B+ vectors in under 100ms, with a multi-modal pipeline (OpenAI CLIP) for text-to-image search."
+      "description": "Search engine for NFT collections. You can search images with text, using OpenAI CLIP."
     },
     {
       "id": "proj-popped-dev",
       "name": "popped.dev (2026)",
       "href": "https://github.com/parse-nip/popped-dev",
-      "description": "This site. Like Wikipedia for a homepage: any visitor can redesign it with AI."
+      "description": "This site. Visitors can redesign it with an AI agent; the facts stay locked."
     },
     {
       "id": "proj-yieldforgood",
       "name": "YieldForGood (2025)",
-      "description": "Lossless charity protocol: donors get their principal back, and the yield it earns funds the cause."
+      "description": "Charity protocol where donors keep their money and the interest it earns goes to the cause."
     },
     {
       "id": "proj-greetlypro",
       "name": "GreetlyPro (2025)",
-      "description": "AI receptionist for hair salons. Answers calls, checks the calendar, and books appointments on its own."
+      "description": "AI phone receptionist for hair salons that books appointments into the calendar."
     }
   ],
   "skills": [
@@ -125,40 +110,35 @@
   "strengths": [
     {
       "id": "str-ship",
-      "title": "I finish things",
-      "detail": "My education platform went from idea to real classrooms in under a year."
+      "title": "Finishing projects",
+      "detail": "I'd rather ship something small than plan something big."
     },
     {
       "id": "str-learn",
-      "title": "I teach myself",
-      "detail": "Python, TypeScript, React, and FastAPI, all learned by building projects."
-    },
-    {
-      "id": "str-lead",
-      "title": "I can run a community",
-      "detail": "First moderator of a Discord that grew to ~50,000 members."
+      "title": "Learning by doing",
+      "detail": "Everything I know about programming I learned by building things."
     },
     {
       "id": "str-users",
-      "title": "I listen to users",
-      "detail": "Interviewed teachers and changed the product based on what they said."
+      "title": "Asking users",
+      "detail": "I talk to the people who'll use something before deciding what to build."
     }
   ],
   "growth": [
     {
       "id": "grow-focus",
       "weakness": "I take on too many projects at once.",
-      "plan": "Max two active projects per term. Weekly check on priorities."
+      "plan": "Two active projects per term, max."
     },
     {
       "id": "grow-docs",
       "weakness": "I write less than I build.",
-      "plan": "A short write-up for every lab and project when it's done."
+      "plan": "A short write-up after every lab and project."
     },
     {
       "id": "grow-present",
       "weakness": "I don't present out loud much.",
-      "plan": "Present one project per semester to a class or club."
+      "plan": "Present one project per semester."
     }
   ],
   "extracurriculars": [
@@ -168,21 +148,16 @@
       "detail": "2025 to present."
     },
     {
-      "id": "ec-discord",
-      "title": "Discord Automation Lead & Moderator",
-      "detail": "Mar 2025 to Sep 2025. Built AI bots that replaced manual moderation."
-    },
-    {
-      "id": "ec-startups",
-      "title": "Student startups",
-      "detail": "Co-founded an AI coding education platform and AgentFirst (AI agent payments SDK)."
+      "id": "ec-side",
+      "title": "Side projects",
+      "detail": "Building small apps and tools in my free time."
     }
   ],
   "goals": [
     {
       "id": "goal-school",
       "horizon": "This year",
-      "goal": "Pass my Exercise Science core classes and earn CPR / First Aid certification."
+      "goal": "Do well in my Exercise Science core classes."
     },
     {
       "id": "goal-near",
@@ -192,7 +167,7 @@
     {
       "id": "goal-career",
       "horizon": "Career",
-      "goal": "Build fitness and health tools that combine exercise science with software."
+      "goal": "Work on fitness and health tools that use both exercise science and software."
     }
   ],
   "contact": [
